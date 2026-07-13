@@ -15,6 +15,7 @@ The project cannot guarantee that Apple, crates.io authors, or GitHub will never
 9. **Baseline history:** the imported skeleton and every canonical stage remain recoverable in Git.
 10. **Reproducible output:** the build script emits source/toolchain metadata and SHA-256 evidence.
 11. **Host-tool isolation:** release runtime code remains optimized, while the Cargo build override keeps procedural macros unstripped to avoid the verified Rust 1.96/macOS 27 `E0463` loader defect. The final Mach-O is stripped separately.
+12. **SDK separation:** CI compiles with Xcode 16+ on `macos-15`, while `MACOSX_DEPLOYMENT_TARGET=14.0` preserves the declared runtime minimum.
 
 ## Upgrade rule
 

@@ -16,9 +16,11 @@ env:
 jobs:
   quality:
     name: macOS quality and release build
-    runs-on: macos-14
+    # ScreenCaptureKit 8's Swift bridge requires Xcode 16+ at compile time,
+    # while the resulting application still targets macOS 14.0.
+    runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install pinned Rust toolchain
         run: rustup show
       - name: Format
