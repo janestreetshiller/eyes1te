@@ -35,7 +35,7 @@ jobs:
         run: ./scripts/build-release.sh
       - name: Verify checksum
         run: cd build && shasum -a 256 -c SHA256SUMS
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: eyes1te-${{ runner.arch }}
           path: build/
