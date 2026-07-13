@@ -1,27 +1,91 @@
+<p align="center">
+  <img src="docs/assets/dashboard.svg" alt="eyes1te canonical terminal dashboard" width="100%">
+</p>
+
 # eyes1te
 
-Inspection and visibility layer for local state, screens, docs, and context.
+**Look first. Touch second.** eyes1te is a privacy-first macOS inspection layer that captures or accepts an image, validates its real payload, creates a metadata-free canonical representation, records SHA-256 provenance, and optionally performs on-device Apple Vision OCR.
 
-eyes1te exists to look first, touch second. It is the sightline for the s0cial
-Capital ecosystem: capture, inspect, validate, hash, and describe what the local
-machine can see before another tool acts on it.
+The repository is the canonical standalone implementation. It does not require the unfinished `s0cial call`, db3, or shared-policy projects to work.
 
-## DNA Alignment
+## Trust contract
 
-- Rust-first capture and validation.
-- Native on-device visibility where possible.
-- Provenance on every perception event.
-- Secure input validation before OCR or downstream processing.
-- Launcher-discoverable through `s0cial call` with hotkey `e`.
+- Raw imported files are never copied into the vault.
+- Every accepted image is checked by file signature, byte limit, pixel limit, and full decode.
+- Sanitization means decoding pixels and re-encoding a metadata-free PNG.
+- OCR runs locally through Apple Vision; plaintext is returned to the caller and **not persisted**.
+- Retained captures and the append-only event ledger use private local permissions.
+- JSON output and event schema v1 provide a stable automation surface.
 
-## Run
+<p align="center">
+  <img src="docs/assets/pipeline.svg" alt="eyes1te validation and provenance pipeline" width="100%">
+</p>
+
+## Requirements
+
+- macOS 14 or newer
+- Apple Silicon or Intel Mac
+- Rust 1.96.0 only when building from source
+- Screen Recording permission for the binary or the terminal that launches it
+
+## Build
 
 ```bash
-cargo run --bin eyes1te
+./scripts/build-release.sh
+./build/eyes1te doctor
 ```
 
-## Current Role
+The reproducible release bundle is written to `build/`:
 
-eyes1te should become the standard inspection layer for agents and humans:
-screens, local docs, visual state, and contextual evidence.
+- `eyes1te` — stripped native Mach-O binary
+- `SHA256SUMS` — release checksum
+- `BUILD-INFO.txt` — source, toolchain, target, and linkage evidence
 
+## Use
+
+```bash
+# Open the visual dashboard
+./build/eyes1te
+
+# Readiness and display indexes
+./build/eyes1te doctor
+
+# Inspect without retaining image pixels
+./build/eyes1te inspect ~/Desktop/input.png
+
+# Retain only the sanitized PNG and run private OCR
+./build/eyes1te inspect ~/Desktop/input.png --retain --ocr
+
+# Capture the first display; the sanitized result is retained
+./build/eyes1te capture --display 0
+
+# Stable agent-facing output
+./build/eyes1te --json history --limit 20
+```
+
+In the dashboard: `c` captures display 0, `r` refreshes the ledger, and `q` quits.
+
+## Private data
+
+By default, local state is stored under:
+
+```text
+~/Library/Application Support/eyes1te/
+├── artifacts/      # sanitized retained PNGs, mode 0700/0600
+├── tmp/            # short-lived OCR/capture intermediates
+└── events.jsonl    # append-only schema-v1 provenance records, mode 0600
+```
+
+Override it with `--home <directory>` or `EYES1TE_HOME` for testing and isolated workflows.
+
+## Canonical documentation
+
+- [Imported baseline](docs/BASELINE.md)
+- [Final product definition](docs/PRODUCT.md)
+- [Architecture and data boundaries](docs/ARCHITECTURE.md)
+- [Operations and permissions](docs/OPERATIONS.md)
+- [Compatibility and deprecation policy](docs/DEPRECATION_POLICY.md)
+- [Security policy](SECURITY.md)
+- [Roadmap](ROADMAP.md)
+
+Current canonical release: **1.0.0**. See [STATUS.md](STATUS.md) and [CHANGELOG.md](CHANGELOG.md).

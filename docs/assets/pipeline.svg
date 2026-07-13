@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="520" viewBox="0 0 1400 520" role="img" aria-labelledby="title desc">
+  <title id="title">eyes1te secure perception pipeline</title><desc id="desc">Input moves through validation, sanitization, hashing and optional OCR into a private event ledger and artifact vault.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071013"/><stop offset="1" stop-color="#0c1820"/></linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#5adcc8"/></marker>
+    <style>.m{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.ink{fill:#d8e5eb}.muted{fill:#78919d}.teal{fill:#5adcc8}.amber{fill:#f0b95a}.node{fill:#0c1a20;stroke:#31525b;stroke-width:2}.edge{fill:none;stroke:#5adcc8;stroke-width:2;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1400" height="520" rx="24" fill="url(#bg)"/>
+  <text x="60" y="68" class="m teal" font-size="18" font-weight="700" letter-spacing="3">SECURE PERCEPTION PIPELINE</text><text x="1340" y="68" text-anchor="end" class="m muted" font-size="15">NO NETWORK PATH</text>
+  <g transform="translate(48 126)"><rect class="node" width="205" height="118" rx="12"/><text x="102" y="44" text-anchor="middle" class="m ink" font-size="18" font-weight="700">SOURCE</text><text x="102" y="76" text-anchor="middle" class="m muted" font-size="14">file or display</text><text x="102" y="98" text-anchor="middle" class="m amber" font-size="13">read-only</text></g>
+  <path class="edge" d="M253 185H304"/>
+  <g transform="translate(306 126)"><rect class="node" width="230" height="118" rx="12"/><text x="115" y="39" text-anchor="middle" class="m ink" font-size="18" font-weight="700">VALIDATE</text><text x="115" y="68" text-anchor="middle" class="m muted" font-size="13">size · magic · pixels</text><text x="115" y="91" text-anchor="middle" class="m muted" font-size="13">complete image decode</text></g>
+  <path class="edge" d="M536 185H587"/>
+  <g transform="translate(589 126)"><rect class="node" width="230" height="118" rx="12"/><text x="115" y="39" text-anchor="middle" class="m ink" font-size="18" font-weight="700">SANITIZE</text><text x="115" y="68" text-anchor="middle" class="m muted" font-size="13">decode pixels</text><text x="115" y="91" text-anchor="middle" class="m teal" font-size="13">metadata-free PNG</text></g>
+  <path class="edge" d="M819 185H870"/>
+  <g transform="translate(872 126)"><rect class="node" width="220" height="118" rx="12"/><text x="110" y="39" text-anchor="middle" class="m ink" font-size="18" font-weight="700">PROVE</text><text x="110" y="68" text-anchor="middle" class="m muted" font-size="13">source SHA-256</text><text x="110" y="91" text-anchor="middle" class="m amber" font-size="13">sanitized SHA-256</text></g>
+  <path class="edge" d="M1092 185H1143"/>
+  <g transform="translate(1145 126)"><rect class="node" width="207" height="118" rx="12"/><text x="103" y="39" text-anchor="middle" class="m ink" font-size="18" font-weight="700">RECORD</text><text x="103" y="68" text-anchor="middle" class="m muted" font-size="13">schema-v1 JSONL</text><text x="103" y="91" text-anchor="middle" class="m teal" font-size="13">private ledger</text></g>
+  <path class="edge" d="M704 244V307H534V342"/>
+  <g transform="translate(411 344)"><rect class="node" width="246" height="108" rx="12"/><text x="123" y="38" text-anchor="middle" class="m ink" font-size="18" font-weight="700">APPLE VISION OCR</text><text x="123" y="67" text-anchor="middle" class="m muted" font-size="13">plaintext transient</text><text x="123" y="89" text-anchor="middle" class="m amber" font-size="13">summary + text hash only</text></g>
+  <path class="edge" d="M704 244V307H866V342"/>
+  <g transform="translate(743 344)"><rect class="node" width="246" height="108" rx="12"/><text x="123" y="38" text-anchor="middle" class="m ink" font-size="18" font-weight="700">ARTIFACT VAULT</text><text x="123" y="67" text-anchor="middle" class="m muted" font-size="13">explicit retention</text><text x="123" y="89" text-anchor="middle" class="m teal" font-size="13">sanitized pixels only</text></g>
+  <text x="60" y="485" class="m muted" font-size="14">BOUNDARY: raw imports stay in place · OCR text is never persisted · captured artifacts remain local</text>
+</svg>

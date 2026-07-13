@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img" aria-labelledby="title desc">
+  <title id="title">eyes1te canonical terminal dashboard</title>
+  <desc id="desc">Dark visual inspection dashboard with ledger, captures, vault location, and provenance events.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071013"/><stop offset="1" stop-color="#0d1820"/></linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5adcc8"/><stop offset="1" stop-color="#75a7ff"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="12" stdDeviation="20" flood-color="#000" flood-opacity=".42"/></filter>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#5adcc8" stroke-opacity=".035"/></pattern>
+    <style>
+      .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}.label{font-size:15px;font-weight:700;letter-spacing:2.4px}.small{font-size:14px}.body{font-size:17px}.muted{fill:#76909c}.ink{fill:#d8e5eb}.teal{fill:#5adcc8}.amber{fill:#f0b95a}
+    </style>
+  </defs>
+  <rect width="1400" height="820" rx="28" fill="#030708"/>
+  <rect x="28" y="28" width="1344" height="764" rx="20" fill="url(#bg)" stroke="#26424a" filter="url(#shadow)"/>
+  <rect x="28" y="28" width="1344" height="764" rx="20" fill="url(#grid)"/>
+  <circle cx="60" cy="59" r="7" fill="#f06d70"/><circle cx="84" cy="59" r="7" fill="#f0b95a"/><circle cx="108" cy="59" r="7" fill="#5adf9b"/>
+  <text x="700" y="110" text-anchor="middle" class="mono ink" font-size="39" font-weight="800" letter-spacing="6">EYES<tspan fill="#5adcc8">1</tspan>TE</text>
+  <text x="700" y="142" text-anchor="middle" class="mono muted label">PRIVATE VISUAL INSPECTION  /  ON-DEVICE PROVENANCE</text>
+  <rect x="70" y="169" width="1260" height="2" fill="url(#glow)" opacity=".75"/>
+
+  <g transform="translate(70 205)">
+    <rect width="388" height="126" rx="10" fill="#0b171c" stroke="#31505a"/>
+    <path d="M0 42H388" stroke="#203a42"/><text x="22" y="28" class="mono teal label">LEDGER</text>
+    <text x="22" y="82" class="mono ink" font-size="25" font-weight="700">12 recent events</text><text x="22" y="108" class="mono muted small">schema v1 · append-only</text>
+  </g>
+  <g transform="translate(506 205)">
+    <rect width="388" height="126" rx="10" fill="#0b171c" stroke="#31505a"/>
+    <path d="M0 42H388" stroke="#203a42"/><text x="22" y="28" class="mono amber label">CAPTURES</text>
+    <text x="22" y="82" class="mono ink" font-size="25" font-weight="700">4 in view</text><text x="22" y="108" class="mono muted small">explicit action only</text>
+  </g>
+  <g transform="translate(942 205)">
+    <rect width="388" height="126" rx="10" fill="#0b171c" stroke="#31505a"/>
+    <path d="M0 42H388" stroke="#203a42"/><text x="22" y="28" class="mono ink label">VAULT</text>
+    <text x="22" y="78" class="mono ink body">Application Support</text><text x="22" y="106" class="mono muted small">0700 dirs · 0600 files</text>
+  </g>
+
+  <g transform="translate(70 365)">
+    <rect width="1260" height="292" rx="10" fill="#081216" stroke="#31505a"/>
+    <rect width="1260" height="48" rx="10" fill="#0d1c22"/><path d="M0 48H1260" stroke="#31505a"/>
+    <text x="22" y="30" class="mono teal label">PERCEPTION LEDGER</text>
+    <g class="mono small">
+      <text x="24" y="88" class="muted">20:29:47</text><text x="132" y="88" class="teal" font-weight="700">CAPTURE</text><text x="248" y="88" class="ink">2560×1440</text><text x="408" y="88" class="amber">sha256:c021423650</text><text x="650" y="88" class="ink">display:3</text><text x="1160" y="88" class="teal">ACCEPT</text>
+      <path d="M20 108H1240" stroke="#1b3037"/>
+      <text x="24" y="143" class="muted">20:23:11</text><text x="132" y="143" class="teal" font-weight="700">INSPECT</text><text x="248" y="143" class="ink">1800×1200</text><text x="408" y="143" class="amber">sha256:2f18f7019b</text><text x="650" y="143" class="ink">diagram.webp</text><text x="1160" y="143" class="teal">ACCEPT</text>
+      <path d="M20 163H1240" stroke="#1b3037"/>
+      <text x="24" y="198" class="muted">20:17:02</text><text x="132" y="198" class="teal" font-weight="700">INSPECT</text><text x="248" y="198" class="ink">3024×1964</text><text x="408" y="198" class="amber">sha256:ad8342934e</text><text x="650" y="198" class="ink">reference.jpg · OCR 47 lines</text><text x="1160" y="198" class="teal">ACCEPT</text>
+      <path d="M20 218H1240" stroke="#1b3037"/>
+      <text x="24" y="253" class="muted">20:12:39</text><text x="132" y="253" class="teal" font-weight="700">CAPTURE</text><text x="248" y="253" class="ink">1080×2560</text><text x="408" y="253" class="amber">sha256:90f7c33681</text><text x="650" y="253" class="ink">display:2</text><text x="1160" y="253" class="teal">ACCEPT</text>
+    </g>
+  </g>
+
+  <g transform="translate(70 690)">
+    <text x="0" y="0" class="mono ink body">Ready — look first, touch second.</text>
+    <rect x="0" y="25" width="38" height="30" rx="5" fill="#163239" stroke="#5adcc8"/><text x="19" y="46" text-anchor="middle" class="mono teal small" font-weight="700">c</text><text x="51" y="46" class="mono muted small">capture</text>
+    <rect x="145" y="25" width="38" height="30" rx="5" fill="#163239" stroke="#5adcc8"/><text x="164" y="46" text-anchor="middle" class="mono teal small" font-weight="700">r</text><text x="196" y="46" class="mono muted small">refresh</text>
+    <rect x="290" y="25" width="38" height="30" rx="5" fill="#163239" stroke="#5adcc8"/><text x="309" y="46" text-anchor="middle" class="mono teal small" font-weight="700">q</text><text x="341" y="46" class="mono muted small">quit</text>
+    <text x="1260" y="46" text-anchor="end" class="mono muted small">CANONICAL UI REFERENCE · v1.0</text>
+  </g>
+</svg>

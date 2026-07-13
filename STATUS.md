@@ -1,19 +1,31 @@
 # eyes1te Status
 
-Stage: active skeleton
+**Stage:** canonical v1.0.0
 
-## Current State
+**Product:** functional native macOS terminal application
 
-- Single Rust crate.
-- Registered in `s0cial call`.
-- Build target exists for launcher validation.
-- Includes screen capture, image, hashing, validation, and native Vision OCR dependencies.
-- No individual git repo; should be imported into the private monorepo after source review.
+**Minimum OS:** macOS 14.0
 
-## Next Actions
+**Event schema:** v1
 
-1. Verify the current capture/OCR path on this Mac.
-2. Add tests around validation/provenance records.
-3. Document permissions required for screen capture and OCR.
-4. Decide where captured artifacts are stored and how they are excluded from git.
+## Verified on the target Mac
 
+- Rust format, check, unit tests, and Clippy with warnings denied.
+- Native arm64 linking against Vision, Foundation, and ScreenCaptureKit.
+- `doctor` discovered two displays and confirmed private storage and Apple Vision readiness.
+- Live 2560×1440 ScreenCaptureKit capture succeeded.
+- Captured pixels passed all five validation/sanitization checks.
+- Live OCR returned 92 observations at mean confidence 0.952; plaintext was not persisted.
+
+Runtime smoke-test artifacts were isolated under `/tmp` and deleted after verification.
+
+## Canonical surfaces
+
+- Native CLI and interactive Ratatui dashboard.
+- Stable JSON for inspect, capture, history, and doctor workflows.
+- Private JSONL event ledger and explicit sanitized artifact vault.
+- Reproducible release under `build/` with checksum and build evidence.
+
+## External integrations
+
+`s0cial call`, db3, and a shared policy/provenance layer remain intentionally unimplemented because no stable local contracts were present at baseline. The standalone v1 JSON/event interfaces are the approved adapter boundary when those systems are ready.

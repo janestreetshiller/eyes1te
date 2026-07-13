@@ -1,23 +1,35 @@
 # eyes1te Roadmap
 
-## Phase 0: Trustworthy Capture
+## Completed — Canonical v1
 
-- Confirm macOS permissions and failure messages.
-- Hash raw and sanitized inputs.
-- Record validation reports for every perception event.
+- [x] Explicit ScreenCaptureKit permission diagnostics and display discovery.
+- [x] One-shot native display capture.
+- [x] Raw and sanitized SHA-256 hashes.
+- [x] Signature, byte, pixel, full-decode, and metadata-strip checks.
+- [x] Private application-support directory and optional artifact retention.
+- [x] Stable machine-readable JSON and schema-v1 event ledger.
+- [x] On-device Apple Vision OCR with non-persistent plaintext.
+- [x] Tests, strict Clippy, pinned toolchain, locked dependencies, and release packaging.
+- [x] Canonical terminal dashboard and visual documentation.
 
-## Phase 1: Agent Visibility
+## Next — Ecosystem adapters
 
-- Provide concise machine-readable output for agents.
-- Add a safe local artifact directory.
-- Expose status to `s0cial call`.
+These items were present in the imported plan but are blocked on external contracts, not missing core behavior:
 
-## Phase 2: Shared Provenance
+- [ ] Register the released binary with `s0cial call` and hotkey `e` after the launcher exists on the target Mac and publishes a versioned registration format.
+- [ ] Export schema-v1 event summaries to the shared policy/provenance layer after its event contract is stable.
+- [ ] Add an opt-in db3 sink after retention, redaction, and migration behavior are defined.
 
-- Align event records with the future shared policy/provenance layer.
-- Connect durable records to db3 where appropriate.
+Adapters must call the canonical eyes1te binary/library. They must not fork capture or validation logic.
 
-## Phase 3: Native Layer
+## Reasonable future product work
 
-- Feed Xcode/macOS inspection surfaces without moving core logic out of Rust.
+- [ ] Window and region selection through Apple's native content picker.
+- [ ] User-defined retention windows with dry-run and explicit confirmation.
+- [ ] Signed and notarized `.app` wrapper while retaining the Rust core and CLI.
+- [ ] Universal macOS release assembly from separately verified arm64 and x86_64 builds.
+- [ ] Event-ledger integrity chaining if the threat model expands beyond accidental corruption.
 
+## Excluded
+
+Background surveillance, hidden periodic capture, cloud OCR, and implicit artifact upload are outside the product goal.
