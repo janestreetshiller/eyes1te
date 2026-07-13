@@ -16,9 +16,9 @@ env:
 jobs:
   quality:
     name: macOS quality and release build
-    # ScreenCaptureKit 8's Swift bridge requires Xcode 16+ at compile time,
+    # ScreenCaptureKit 8's apple-metal bridge compiles macOS 26 symbols,
     # while the resulting application still targets macOS 14.0.
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v5
       - name: Install pinned Rust toolchain

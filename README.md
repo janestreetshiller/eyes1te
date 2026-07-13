@@ -26,7 +26,7 @@ The repository is the canonical standalone implementation. It does not require t
 - macOS 14 or newer
 - Apple Silicon or Intel Mac
 - Rust 1.96.0 only when building from source
-- Xcode 16+ SDK (full Xcode or matching Command Line Tools) when building from source
+- Xcode 26+ SDK (full Xcode or matching Command Line Tools) when building from source
 - Screen Recording permission for the binary or the terminal that launches it
 
 ## Build
