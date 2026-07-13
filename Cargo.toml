@@ -1,39 +1,45 @@
 [package]
 name = "eyes1te"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2024"
+rust-version = "1.96"
 authors = ["s0cial Capital"]
-description = "Inspection and visibility layer for local state, screens, docs, and context."
+description = "A privacy-first inspection and provenance layer for macOS visual state."
 license = "UNLICENSED"
 publish = false
+repository = "https://github.com/janestreetshiller/eyes1te"
+keywords = ["macos", "screen-capture", "ocr", "provenance", "inspection"]
+categories = ["command-line-utilities", "multimedia::images"]
 
 [dependencies]
-ratatui = { version = "0.30", features = ["serde"] }
-crossterm = "0.29"
 anyhow = "1.0"
-screencapturekit = { version = "6.0.1", features = ["macos_14_0"] }
-image = "0.25.10"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.5", features = ["derive"] }
+crossterm = "0.29"
+dirs = "6"
+hex = "0.4"
+image = { version = "0.25", default-features = false, features = ["avif", "bmp", "gif", "jpeg", "png", "tiff", "webp"] }
+infer = "0.19"
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["NSArray", "NSData", "NSDictionary", "NSError", "NSObject", "NSString", "NSURL"] }
+objc2-vision = { version = "0.3", default-features = false, features = ["VNObservation", "VNRecognizeTextRequest", "VNRequest", "VNRequestHandler", "VNTypes"] }
+ratatui = "0.30"
+screencapturekit = { version = "8", features = ["macos_14_0"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
-uuid = { version = "1.0", features = ["v4", "serde"] }
-dirs = "5"
-chrono = { version = "0.4", features = ["serde"] }
-
-# SIV-MDP / Secure Input Validation crates (Layer 1-3 foundation)
-infer = "0.16"
-# wiza or equivalent for polyglot detection (add when confirmed stable)
-# webpsan = "0.1"  # when we need WebP-specific sanitization
-# svg-hush = "0.1" # for any future SVG handling in skins/blocks
-
-# SIV-MDP provenance (real cryptographic hashes for source/sanitized inputs)
 sha2 = "0.10"
-hex = "0.4"
+uuid = { version = "1", features = ["v4", "serde"] }
 
-# Native on-device Apple Vision OCR (objc2 family provides zero-copy bindings to VNRecognizeTextRequest)
-objc2 = "0.5"
-objc2-foundation = { version = "0.2", features = ["NSArray", "NSString", "NSError", "NSURL", "NSDictionary"] }
-objc2-vision = { version = "0.2", features = ["VNRecognizeTextRequest", "VNRequestHandler"] }
+[dev-dependencies]
+tempfile = "3"
 
 [[bin]]
 name = "eyes1te"
 path = "src/main.rs"
+
+# Rust 1.96 on the current macOS 27 toolchain cannot load optimized procedural
+# macro dylibs (E0463). Runtime crates remain fully release-optimized; only
+# build scripts and proc macros use the reliable unoptimized host profile.
+[profile.release.build-override]
+opt-level = 0
+strip = "none"

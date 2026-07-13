@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Rust
+/target/
+
+# Canonical release artifacts are reproducible, not source-controlled.
+/build/
+
+# Local sensitive material
+/.eyes1te/
+/artifacts/
+/captures/
+*.ocr.txt
+.env
