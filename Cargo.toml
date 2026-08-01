@@ -19,7 +19,7 @@ crossterm = "0.29"
 dirs = "6"
 hex = "0.4"
 image = { version = "0.25", default-features = false, features = ["avif", "bmp", "gif", "jpeg", "png", "tiff", "webp"] }
-infer = "0.19"
+infer = "0.22"
 objc2 = "0.6"
 objc2-foundation = { version = "0.3", default-features = false, features = ["NSArray", "NSData", "NSDictionary", "NSError", "NSObject", "NSString", "NSURL"] }
 objc2-vision = { version = "0.3", default-features = false, features = ["VNObservation", "VNRecognizeTextRequest", "VNRequest", "VNRequestHandler", "VNTypes"] }
