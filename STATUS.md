@@ -8,6 +8,8 @@
 
 **Event schema:** v1
 
+**Canonical conference root:** `/Users/main/August Workspace/eyes1te`
+
 ## Verified on the target Mac
 
 - Rust format, check, unit tests, and Clippy with warnings denied.
@@ -25,6 +27,12 @@ Runtime smoke-test artifacts were isolated under `/tmp` and deleted after verifi
 - Stable JSON for inspect, capture, history, and doctor workflows.
 - Private JSONL event ledger and explicit sanitized artifact vault.
 - Reproducible release under `build/` with checksum and build evidence.
+
+## Conference promotion
+
+- Promoted by an inode-preserving move on 2026-08-07; the former `Workspace/Developer/apps/eyes1te` source path is absent.
+- The v1 terminal dashboard remains canonical.
+- Upcoming scoped work is the terminal visual screencap overlay defined in `ROADMAP.md`; it must preserve the current explicit-capture and local-only privacy boundary.
 
 ## External integrations
 

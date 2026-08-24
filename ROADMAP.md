@@ -22,6 +22,19 @@ These items were present in the imported plan but are blocked on external contra
 
 Adapters must call the canonical eyes1te binary/library. They must not fork capture or validation logic.
 
+## Next scoped conference work — terminal visual screencap overlay
+
+The terminal interface remains the canonical product surface. The next bounded UI increment must add an operator-invoked screencap overlay to that interface rather than creating a second web or desktop frontend.
+
+- [ ] `c` captures only after the existing explicit user action and opens a modal overlay in the Ratatui dashboard.
+- [ ] The overlay renders the sanitized screencap as a terminal-native thumbnail when a supported graphics protocol is available, with a deterministic cell-raster fallback.
+- [ ] The same overlay shows display identity, capture time, pixel dimensions, source and sanitized SHA-256 identities, retention state, and OCR observation count without persisting OCR plaintext.
+- [ ] `Esc` closes the overlay without deleting the ledger event; retention remains governed by the existing explicit `--retain` boundary.
+- [ ] Unsupported terminals receive the deterministic fallback, never a blank panel or a silent failure.
+- [ ] Acceptance requires a screenshot of the running terminal dashboard with the overlay visibly open, plus the existing format, test, Clippy, release, checksum, and `doctor` gates.
+
+Background capture, hidden polling, cloud OCR, automatic upload, and a duplicate GUI implementation remain out of scope.
+
 ## Reasonable future product work
 
 - [ ] Window and region selection through Apple's native content picker.
