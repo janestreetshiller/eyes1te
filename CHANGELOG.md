@@ -2,6 +2,18 @@
 
 All notable changes are documented here. The format follows Keep a Changelog principles.
 
+## [Unreleased]
+
+### Fixed
+
+- Restored the build on the current macOS toolchain. Rust 1.96 produced procedural-macro dylibs with a mis-aligned LINKEDIT string pool that macOS 27 refused to load, which surfaced as `E0463: can't find crate for 'thiserror_impl'` during `cargo check`, `cargo test`, and `cargo clippy`. The pinned toolchain moved to Rust 1.98.1 and the Cargo build override that worked around the defect was removed.
+- Removed the duplicate `CoreMediaBridge` symbol collision between `screencapturekit` and `apple-cf`. The release build now links without linker warnings.
+- Repaired the `eyes1te` command on the local PATH, which pointed at a removed Hermes Python virtual environment. `ops/install.sh` now publishes the canonical Rust release to `~/.local/opt/eyes1te` and links it into `~/.local/bin`.
+
+### Changed
+
+- `SCContentFilter::build()` now returns a result, and the capture path reports filter construction failures instead of propagating them into the linker.
+
 ## [1.0.0] - 2026-07-13
 
 ### Added
