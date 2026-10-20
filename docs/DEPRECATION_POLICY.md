@@ -4,9 +4,9 @@ The project cannot guarantee that Apple, crates.io authors, or GitHub will never
 
 ## Controls
 
-1. **Exact compiler:** `rust-toolchain.toml` pins Rust 1.96.0.
+1. **Exact compiler:** `rust-toolchain.toml` pins Rust 1.98.1.
 2. **Locked dependencies:** release and CI builds use committed `Cargo.lock`.
-3. **Current v1 foundation:** v1 was implemented against ScreenCaptureKit 8, objc2 0.6, objc2 framework crates 0.3, dirs 6, and infer 0.19 rather than the unused imported majors.
+3. **Current v1 foundation:** v1 was implemented against ScreenCaptureKit 11, objc2 0.6, objc2 framework crates 0.3, dirs 6, and infer 0.19 rather than the unused imported majors.
 4. **Warnings fail CI:** Clippy runs with `-D warnings` on macOS.
 5. **Tests:** validation, mismatch reporting, rejection, and provenance behavior are exercised without capture permissions.
 6. **Live doctor:** Apple Vision and ScreenCaptureKit are checked on the actual target Mac.
@@ -14,8 +14,8 @@ The project cannot guarantee that Apple, crates.io authors, or GitHub will never
 8. **Immutable schema meaning:** breaking event changes require a new schema version.
 9. **Baseline history:** the imported skeleton and every canonical stage remain recoverable in Git.
 10. **Reproducible output:** the build script emits source/toolchain metadata and SHA-256 evidence.
-11. **Host-tool isolation:** release runtime code remains optimized, while the Cargo build override keeps procedural macros unstripped to avoid the verified Rust 1.96/macOS 27 `E0463` loader defect. The final Mach-O is stripped separately.
-12. **SDK separation:** ScreenCaptureKit 8's `apple-metal` bridge compiles Metal symbols introduced in macOS 26, so CI uses Xcode 26 on `macos-26`; `MACOSX_DEPLOYMENT_TARGET=14.0` preserves the declared runtime minimum for the APIs eyes1te calls.
+11. **Host-tool isolation:** release runtime code and procedural macros both stay optimized. Rust 1.96 emitted procedural-macro dylibs that macOS 27 refused to load, so the Cargo build override unstripped them; Rust 1.98.1 fixed that loader defect upstream and the override was removed. The final Mach-O is stripped separately.
+12. **SDK separation:** ScreenCaptureKit 11's `apple-metal` bridge compiles Metal symbols introduced in macOS 26, so CI uses Xcode 26 on `macos-26`; `MACOSX_DEPLOYMENT_TARGET=14.0` preserves the declared runtime minimum for the APIs eyes1te calls.
 
 ## Upgrade rule
 

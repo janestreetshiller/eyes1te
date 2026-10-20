@@ -16,7 +16,7 @@ env:
 jobs:
   quality:
     name: macOS quality and release build
-    # ScreenCaptureKit 8's apple-metal bridge compiles macOS 26 symbols,
+    # ScreenCaptureKit 11's apple-metal bridge compiles macOS 26 symbols,
     # while the resulting application still targets macOS 14.0.
     runs-on: macos-26
     steps:

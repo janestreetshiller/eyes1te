@@ -2,7 +2,7 @@
 name = "eyes1te"
 version = "1.0.0"
 edition = "2024"
-rust-version = "1.96"
+rust-version = "1.98"
 authors = ["s0cial Capital"]
 description = "A privacy-first inspection and provenance layer for macOS visual state."
 license = "UNLICENSED"
@@ -24,7 +24,7 @@ objc2 = "0.6"
 objc2-foundation = { version = "0.3", default-features = false, features = ["NSArray", "NSData", "NSDictionary", "NSError", "NSObject", "NSString", "NSURL"] }
 objc2-vision = { version = "0.3", default-features = false, features = ["VNObservation", "VNRecognizeTextRequest", "VNRequest", "VNRequestHandler", "VNTypes"] }
 ratatui = "0.30"
-screencapturekit = { version = "8", features = ["macos_14_0"] }
+screencapturekit = { version = "11", features = ["macos_14_0"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 sha2 = "0.11"
@@ -36,10 +36,3 @@ tempfile = "3"
 [[bin]]
 name = "eyes1te"
 path = "src/main.rs"
-
-# Rust 1.96 on the current macOS 27 toolchain cannot load optimized procedural
-# macro dylibs (E0463). Runtime crates remain fully release-optimized; only
-# build scripts and proc macros use the reliable unoptimized host profile.
-[profile.release.build-override]
-opt-level = 0
-strip = "none"

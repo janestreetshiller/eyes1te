@@ -29,7 +29,8 @@ pub fn capture_display(
     let filter = SCContentFilter::create()
         .with_display(display)
         .with_excluding_windows(&[])
-        .build();
+        .build()
+        .map_err(|error| anyhow!("could not build the ScreenCaptureKit content filter: {error}"))?;
     let config = SCStreamConfiguration::new()
         .with_width(display.width())
         .with_height(display.height())
