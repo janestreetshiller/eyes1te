@@ -41,7 +41,10 @@ See the [visual pipeline](assets/pipeline.svg).
 | `model` | Stable schema-v1 event and doctor structures |
 | `paths` | Private application-support paths and permissions |
 | `store` | Strict append/read of the JSONL ledger; corruption is surfaced, never skipped |
-| `tui` | Canonical visual dashboard and direct capture action |
+| `thumbnail` | Deterministic half-block cell raster for terminals without a graphics protocol |
+| `graphics` | Kitty graphics protocol transport for terminals that can display images |
+| `verify` | Re-hashes retained artifacts and compares them to their ledger records |
+| `tui` | Canonical visual dashboard, capture overlay, and direct capture action |
 | `main` | CLI, JSON/human rendering, and readiness checks |
 
 ## Data boundary

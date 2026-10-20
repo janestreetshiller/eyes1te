@@ -2,6 +2,10 @@
   <img src="docs/assets/dashboard.svg" alt="eyes1te canonical terminal dashboard" width="100%">
 </p>
 
+<p align="center">
+  <img src="docs/assets/overlay.png" alt="eyes1te capture overlay showing the sanitized screencap, recognized text, and provenance" width="100%">
+</p>
+
 # eyes1te
 
 **Canonical source:** `janestreetshiller/eyes1te` (private)  
@@ -72,11 +76,16 @@ This copies the release binary to `~/.local/opt/eyes1te/eyes1te` and links it in
 # Capture the first display; the sanitized result is retained
 ./build/eyes1te capture --display 0
 
+# Prove the vault still matches the provenance ledger
+./build/eyes1te verify
+
 # Stable agent-facing output
 ./build/eyes1te --json history --limit 20
 ```
 
-In the dashboard: `c` captures display 0, `r` refreshes the ledger, and `q` quits.
+In the dashboard: `c` captures display 0 and opens the capture overlay, `r` refreshes the ledger, `q` quits, and `Esc` closes the overlay. The overlay shows the sanitized capture, the recognized text, and the provenance identity of the capture. In Kitty the capture is displayed through the terminal graphics protocol; every other terminal gets a half-block cell raster. Recognized text lives in the overlay only and is never written to the ledger.
+
+`verify` re-hashes every retained artifact and compares it to the digest recorded when it was accepted. It exits nonzero when the vault no longer matches the ledger.
 
 ## Private data
 

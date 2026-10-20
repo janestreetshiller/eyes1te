@@ -4,6 +4,13 @@ All notable changes are documented here. The format follows Keep a Changelog pri
 
 ## [Unreleased]
 
+### Added
+
+- A capture overlay in the terminal dashboard. `c` captures display 0 and opens a modal that shows the sanitized screencap, the recognized text, and the provenance identity of the capture. `Esc` closes the overlay without deleting the ledger event or touching the retained artifact.
+- Kitty's graphics protocol displays the sanitized PNG directly in the overlay. Every other terminal receives a deterministic half-block cell raster, so the panel is never blank and never silently fails.
+- `eyes1te verify` re-hashes every retained artifact and compares it to the digest recorded at acceptance. It reports intact, tampered, and missing artifacts and exits nonzero when the vault no longer matches the ledger.
+- A fast Apple Vision recognition level, selected with `capture --fast` and used by the dashboard overlay where latency matters more than the last fraction of confidence.
+
 ### Fixed
 
 - Restored the build on the current macOS toolchain. Rust 1.96 produced procedural-macro dylibs with a mis-aligned LINKEDIT string pool that macOS 27 refused to load, which surfaced as `E0463: can't find crate for 'thiserror_impl'` during `cargo check`, `cargo test`, and `cargo clippy`. The pinned toolchain moved to Rust 1.98.1 and the Cargo build override that worked around the defect was removed.

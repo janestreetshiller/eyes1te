@@ -4,7 +4,7 @@ use eyes1te::capture;
 use eyes1te::model::{DoctorCheck, DoctorReport, InspectionOutcome};
 use eyes1te::paths::AppPaths;
 use eyes1te::perception::{InspectOptions, inspect_path};
-use eyes1te::{ocr, store, tui};
+use eyes1te::{ocr, store, tui, verify};
 use std::io::{self, IsTerminal};
 use std::path::PathBuf;
 use std::process::Command;
@@ -48,7 +48,12 @@ enum Commands {
         /// Run Apple Vision OCR; text is returned but never persisted.
         #[arg(long)]
         ocr: bool,
+        /// Use the fast recognition pass instead of the accurate one.
+        #[arg(long)]
+        fast: bool,
     },
+    /// Verify retained artifacts against the provenance ledger.
+    Verify,
     /// Read recent provenance events.
     History {
         #[arg(long, default_value_t = 20)]
@@ -83,9 +88,33 @@ fn run() -> Result<()> {
             )?;
             print_outcome(&outcome, cli.json)
         }
-        Some(Commands::Capture { display, ocr }) => {
-            let outcome = capture::capture_display(&paths, display, ocr)?;
+        Some(Commands::Capture { display, ocr, fast }) => {
+            let outcome = capture::capture_display(&paths, display, ocr, fast)?;
             print_outcome(&outcome, cli.json)
+        }
+        Some(Commands::Verify) => {
+            let report = verify::verify(&paths)?;
+            if cli.json {
+                println!("{}", serde_json::to_string_pretty(&report)?);
+            } else {
+                println!("events: {}", report.events);
+                println!("retained: {}", report.retained);
+                println!("intact: {}", report.intact);
+                println!("tampered: {}", report.tampered);
+                println!("missing: {}", report.missing);
+                println!("not retained: {}", report.not_retained);
+                for finding in report.failures() {
+                    println!(
+                        "{} {} {}",
+                        finding.state, finding.observed_at, finding.artifact_path
+                    );
+                }
+            }
+            if report.healthy() {
+                Ok(())
+            } else {
+                Err(anyhow!("artifact verification failed"))
+            }
         }
         Some(Commands::History { limit }) => {
             let events = store::load(&paths, Some(limit))?;

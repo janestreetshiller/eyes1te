@@ -13,6 +13,7 @@ pub fn capture_display(
     paths: &AppPaths,
     display_index: usize,
     run_ocr: bool,
+    ocr_fast: bool,
 ) -> Result<InspectionOutcome> {
     let content = SCShareableContent::get().map_err(|error| {
         anyhow!(
@@ -58,6 +59,7 @@ pub fn capture_display(
             )),
             retain_artifact: true,
             run_ocr,
+            ocr_fast,
         },
     );
     let _ = fs::remove_file(&temporary);

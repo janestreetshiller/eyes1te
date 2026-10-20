@@ -17,7 +17,10 @@
 - `doctor` discovered the attached 2560×1440 display and confirmed private storage and Apple Vision readiness.
 - Live 2560×1440 ScreenCaptureKit capture succeeded.
 - Captured pixels passed all five validation/sanitization checks.
-- Live OCR returned 16 observations at mean confidence 0.969; plaintext was not persisted.
+- Live OCR returned 176 observations at the fast recognition level; plaintext was not persisted.
+- The dashboard capture overlay was observed open in Kitty, showing the sanitized capture through the terminal graphics protocol, the recognized text, and the provenance identity. The overlay closed without leaving a residual image.
+- The half-block cell raster fallback was observed in a terminal without a graphics protocol.
+- `verify` reported every retained artifact intact, and detected a single altered byte in an artifact as `tampered` with a nonzero exit, before the artifact was restored.
 - Stored directories are mode 0700 and stored records and artifacts are mode 0600.
 - The installed `~/.local/bin/eyes1te` link resolves to the same inode as the release binary, so the Screen Recording grant carries over.
 
@@ -26,8 +29,10 @@ Runtime smoke-test artifacts were isolated under `/tmp` and deleted after verifi
 ## Canonical surfaces
 
 - Native CLI and interactive Ratatui dashboard.
-- Stable JSON for inspect, capture, history, and doctor workflows.
+- Capture overlay with the sanitized image, the recognized text, and the provenance identity.
+- Stable JSON for inspect, capture, history, verify, and doctor workflows.
 - Private JSONL event ledger and explicit sanitized artifact vault.
+- `eyes1te verify` proves the vault still matches the ledger.
 - Reproducible release under `build/` with checksum and build evidence.
 - `ops/install.sh` publishes the release onto the local PATH.
 

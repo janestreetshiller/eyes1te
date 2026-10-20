@@ -23,6 +23,8 @@ pub struct InspectOptions {
     pub source_label: Option<String>,
     pub retain_artifact: bool,
     pub run_ocr: bool,
+    /// Use the fast Apple Vision pass instead of the accurate one.
+    pub ocr_fast: bool,
 }
 
 impl Default for InspectOptions {
@@ -32,6 +34,7 @@ impl Default for InspectOptions {
             source_label: None,
             retain_artifact: false,
             run_ocr: false,
+            ocr_fast: false,
         }
     }
 }
@@ -85,7 +88,14 @@ pub fn inspect_path(
             write_private(&temporary, &analysis.sanitized)?;
             temporary.as_path()
         };
-        let recognized = ocr::recognize(ocr_path);
+        let recognized = ocr::recognize(
+            ocr_path,
+            if options.ocr_fast {
+                ocr::RecognitionLevel::Fast
+            } else {
+                ocr::RecognitionLevel::Accurate
+            },
+        );
         if artifact_path.is_none() {
             let _ = fs::remove_file(ocr_path);
         }
