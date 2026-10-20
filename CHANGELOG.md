@@ -13,6 +13,7 @@ All notable changes are documented here. The format follows Keep a Changelog pri
 ### Changed
 
 - `SCContentFilter::build()` now returns a result, and the capture path reports filter construction failures instead of propagating them into the linker.
+- `ops/sync.sh` no longer refreshes the Omarchy mirror as part of the default push. The mirror lives on `intel-mac` over Tailscale SSH, needs interactive authentication, and its `~/mirrors` directory no longer exists on that host, so a GitHub push no longer depends on it. Mirror refresh is opt-in through `ops/sync.sh --mirror`, and a mirror failure can no longer fail an otherwise successful push.
 
 ## [1.0.0] - 2026-07-13
 
