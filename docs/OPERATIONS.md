@@ -1,5 +1,30 @@
 # Operations
 
+## Local gate
+
+`ops/ci.sh` runs the same steps as the continuous integration workflow: format, check, test, Clippy, the release build, and the checksum verification. The pre-push hook runs that script, so a failing gate is caught locally instead of after the push.
+
+```bash
+ops/ci.sh
+```
+
+Install the hook once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+## Continuous integration
+
+The workflow runs on a self-hosted runner on the development Mac. The GitHub-hosted macOS arm64 pool is frequently saturated, which leaves jobs queued instead of running, and the gates need a real Mac for ScreenCaptureKit, Apple Vision, and the native release build.
+
+The runner is registered as `metal-mini-eyes1te` with the labels `self-hosted`, `macOS`, `ARM64`, and `eyes1te`. It runs as the launchd agent `com.github.actions.runner.eyes1te`, so it comes back after a restart.
+
+```bash
+launchctl list | grep actions.runner
+gh api repos/janestreetshiller/eyes1te/actions/runners --jq '.runners[].status'
+```
+
 ## First run
 
 1. Build with `./scripts/build-release.sh`.

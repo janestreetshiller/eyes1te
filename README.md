@@ -50,6 +50,14 @@ The reproducible release bundle is written to `build/`:
 - `SHA256SUMS` — release checksum
 - `BUILD-INFO.txt` — source, toolchain, target, and linkage evidence
 
+## Verify
+
+```bash
+./ops/ci.sh
+```
+
+`ops/ci.sh` runs the same steps as the continuous integration workflow, and the pre-push hook runs it for you. Install the hook once per clone with `git config core.hooksPath .githooks`.
+
 ## Install
 
 ```bash

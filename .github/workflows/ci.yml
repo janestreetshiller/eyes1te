@@ -16,9 +16,12 @@ env:
 jobs:
   quality:
     name: macOS quality and release build
-    # ScreenCaptureKit 11's apple-metal bridge compiles macOS 26 symbols,
-    # while the resulting application still targets macOS 14.0.
-    runs-on: macos-26
+    # The GitHub-hosted macOS arm64 pool is frequently saturated, which leaves
+    # these jobs queued instead of running. The gates need a real Mac for
+    # ScreenCaptureKit, Apple Vision, and the native release build, so they
+    # run on the self-hosted runner on the development Mac.
+    runs-on: [self-hosted, macOS, ARM64, eyes1te]
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - name: Install pinned Rust toolchain
