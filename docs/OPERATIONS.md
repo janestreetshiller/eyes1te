@@ -7,6 +7,7 @@
 3. If ScreenCaptureKit reports a permission failure, open **System Settings → Privacy & Security → Screen & System Audio Recording**.
 4. Enable the terminal or application used to launch eyes1te.
 5. Fully quit and restart that application, then rerun `doctor`.
+6. Run `./ops/install.sh` to publish the release onto the local PATH as `eyes1te`.
 
 Apple requires restart after first permission grant. eyes1te does not attempt to bypass this control.
 

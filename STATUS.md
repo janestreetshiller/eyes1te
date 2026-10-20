@@ -8,16 +8,18 @@
 
 **Event schema:** v1
 
-**Canonical conference root:** `/Users/main/August Workspace/eyes1te`
+**Canonical working copy:** `/Users/main/Documents/Documents - crw’s Mac mini/Workspace & Knowledge/Workspace/eyes1te`
 
 ## Verified on the target Mac
 
 - Rust format, check, unit tests, and Clippy with warnings denied.
 - Native arm64 linking against Vision, Foundation, and ScreenCaptureKit.
-- `doctor` discovered two displays and confirmed private storage and Apple Vision readiness.
+- `doctor` discovered the attached 2560×1440 display and confirmed private storage and Apple Vision readiness.
 - Live 2560×1440 ScreenCaptureKit capture succeeded.
 - Captured pixels passed all five validation/sanitization checks.
-- Live OCR returned 92 observations at mean confidence 0.952; plaintext was not persisted.
+- Live OCR returned 16 observations at mean confidence 0.969; plaintext was not persisted.
+- Stored directories are mode 0700 and stored records and artifacts are mode 0600.
+- The installed `~/.local/bin/eyes1te` link resolves to the same inode as the release binary, so the Screen Recording grant carries over.
 
 Runtime smoke-test artifacts were isolated under `/tmp` and deleted after verification.
 
@@ -27,6 +29,7 @@ Runtime smoke-test artifacts were isolated under `/tmp` and deleted after verifi
 - Stable JSON for inspect, capture, history, and doctor workflows.
 - Private JSONL event ledger and explicit sanitized artifact vault.
 - Reproducible release under `build/` with checksum and build evidence.
+- `ops/install.sh` publishes the release onto the local PATH.
 
 ## Conference promotion
 

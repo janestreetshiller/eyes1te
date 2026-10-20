@@ -4,7 +4,8 @@
 
 # eyes1te
 
-**Canonical conference source:** `/Users/main/August Workspace/eyes1te`  
+**Canonical source:** `janestreetshiller/eyes1te` (private)  
+**Working copy:** `/Users/main/Documents/Documents - crw’s Mac mini/Workspace & Knowledge/Workspace/eyes1te`  
 **Promoted:** 2026-08-07.
 
 **Look first. Touch second.** eyes1te is a privacy-first macOS inspection layer that captures or accepts an image, validates its real payload, creates a metadata-free canonical representation, records SHA-256 provenance, and optionally performs on-device Apple Vision OCR.
@@ -28,7 +29,7 @@ The repository is the canonical standalone implementation. It does not require t
 
 - macOS 14 or newer
 - Apple Silicon or Intel Mac
-- Rust 1.96.0 only when building from source
+- Rust 1.98.1 only when building from source
 - Xcode 26+ SDK (full Xcode or matching Command Line Tools) when building from source
 - Screen Recording permission for the binary or the terminal that launches it
 
@@ -44,6 +45,14 @@ The reproducible release bundle is written to `build/`:
 - `eyes1te` — stripped native Mach-O binary
 - `SHA256SUMS` — release checksum
 - `BUILD-INFO.txt` — source, toolchain, target, and linkage evidence
+
+## Install
+
+```bash
+./ops/install.sh
+```
+
+This copies the release binary to `~/.local/opt/eyes1te/eyes1te` and links it into `~/.local/bin`, so `eyes1te` resolves on the PATH. The link points at the same inode, which keeps the macOS Screen Recording identity that TCC grants per binary. Set `EYES1TE_PREFIX` to install somewhere else.
 
 ## Use
 
