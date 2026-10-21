@@ -5,16 +5,17 @@
 <p align="center">
   <img src="docs/assets/overlay.png" alt="eyes1te capture overlay showing the sanitized screencap, recognized text, and provenance" width="100%">
 </p>
-
 # eyes1te
 
 **Canonical source:** `janestreetshiller/eyes1te` (private)  
-**Working copy:** `/Users/main/Documents/Documents - crw’s Mac mini/Workspace & Knowledge/Workspace/eyes1te`  
+**Working copy:** `/Users/main/Code/tools/eyes1te`  
 **Promoted:** 2026-08-07.
 
 **Look first. Touch second.** eyes1te is a privacy-first macOS inspection layer that captures or accepts an image, validates its real payload, creates a metadata-free canonical representation, records SHA-256 provenance, and optionally performs on-device Apple Vision OCR.
 
 The repository is the canonical standalone implementation. It does not require the unfinished `s0cial call`, db3, or shared-policy projects to work.
+
+The terminal surface carries the Ouros identity: black ground, oxblood panels, bone ink, and one red accent. The accent is reserved for signal, and nothing else is red.
 
 ## Trust contract
 
@@ -91,7 +92,11 @@ This copies the release binary to `~/.local/opt/eyes1te/eyes1te` and links it in
 ./build/eyes1te --json history --limit 20
 ```
 
-In the dashboard: `c` captures display 0 and opens the capture overlay, `r` refreshes the ledger, `q` quits, and `Esc` closes the overlay. The overlay shows the sanitized capture, the recognized text, and the provenance identity of the capture. In Kitty the capture is displayed through the terminal graphics protocol; every other terminal gets a half-block cell raster. Recognized text lives in the overlay only and is never written to the ledger.
+In the dashboard: `c` captures display 0 and opens the capture overlay, `r` refreshes the ledger, `↑`/`↓` or `j`/`k` move through the ledger, `Enter` opens the selected observation, `?` shows the key sheet, `q` quits, and `Esc` closes the overlay. The overlay shows the sanitized capture, the recognized text, and the provenance identity of the capture. Recognized text lives in the overlay only and is never written to the ledger.
+
+The capture is drawn with whichever image protocol the terminal actually supports — Kitty, Sixel, or iTerm2 — and every other terminal gets a deterministic half-block cell raster, so the panel is never blank. The terminal is asked directly what it can do rather than trusted to describe itself through environment variables. `EYES1TE_ASCII=1` forces the plain raster path.
+
+The surface shows outcomes, never mechanism. There are no filesystem paths, no event identifiers, no complete digests, and no framework names on screen; a short fingerprint of the sanitized digest is enough to recognise a capture, and everything else stays in the ledger and in `--json`, which are the automation surfaces. A failed capture says what to do about it instead of printing the error.
 
 `verify` re-hashes every retained artifact and compares it to the digest recorded when it was accepted. It exits nonzero when the vault no longer matches the ledger.
 

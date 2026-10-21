@@ -4,6 +4,22 @@ use uuid::Uuid;
 
 pub const EVENT_SCHEMA_VERSION: u32 = 1;
 
+/// Stable phrases that identify what went wrong.
+///
+/// The terminal surface matches on these to explain a failure in plain
+/// language instead of printing a framework's error chain. They live next to
+/// the model because they are the contract between the capture path and the
+/// surface, and because a marker that is only defined in one of the two
+/// ends is a marker that will drift.
+pub mod failure {
+    /// The operating system would not let eyes1te record the screen.
+    pub const SCREEN_RECORDING: &str = "screen-recording-unavailable";
+    /// The requested display is not attached.
+    pub const NO_SUCH_DISPLAY: &str = "no-such-display";
+    /// The private store could not be written.
+    pub const STORE_UNWRITABLE: &str = "store-unwritable";
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
 pub enum EventKind {

@@ -17,13 +17,15 @@ pub fn capture_display(
 ) -> Result<InspectionOutcome> {
     let content = SCShareableContent::get().map_err(|error| {
         anyhow!(
-            "screen capture is unavailable: {error}. Grant Screen & System Audio Recording access to eyes1te/Terminal in System Settings, then restart it"
+            "{}: {error}. Grant Screen & System Audio Recording access to eyes1te/Terminal in System Settings, then restart it",
+            crate::model::failure::SCREEN_RECORDING
         )
     })?;
     let displays = content.displays();
     let display = displays.get(display_index).ok_or_else(|| {
         anyhow!(
-            "display index {display_index} is unavailable; detected {} display(s)",
+            "{}: display index {display_index} is unavailable; detected {} display(s)",
+            crate::model::failure::NO_SUCH_DISPLAY,
             displays.len()
         )
     })?;
