@@ -1,7 +1,7 @@
 //! Terminal graphics support for the capture overlay.
 //!
-//! eyes1te can show a capture three ways, and it picks whichever the terminal
-//! on the other end actually supports:
+//! eyes1te can show a capture in four ways, and it picks whichever the
+//! terminal on the other end actually supports:
 //!
 //! * The **Kitty** graphics protocol, which places the picture over the cells
 //!   beneath it and can resize it without another upload.
@@ -50,10 +50,13 @@ pub fn detect() -> Capabilities {
         return detected;
     }
 
-    // The environment did not name a protocol. Ask the terminal itself.
     if environment.known_unsupported() {
+        // The terminal is known to have no image protocol. Asking it would
+        // not change the answer.
         return detected;
     }
+
+    // The environment did not name a protocol. Ask the terminal itself.
     let identity = cell::query_identity();
     if identity.sixel {
         return Capabilities {
