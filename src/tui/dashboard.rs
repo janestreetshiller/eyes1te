@@ -306,7 +306,8 @@ pub fn draw_help(frame: &mut ratatui::Frame<'_>, area: Rect) {
         ("↑ ↓  j k", "move the selection"),
         ("⏎", "open the selected observation"),
         ("esc", "close the overlay"),
-        ("↑ ↓  pgup pgdn", "scroll the recognized text"),
+        ("↑ ↓  j k", "scroll the recognized text"),
+        ("pgup pgdn", "scroll ten lines at a time"),
         ("?", "close this sheet"),
         ("q", "quit"),
     ];

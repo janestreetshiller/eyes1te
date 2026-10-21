@@ -126,6 +126,10 @@ fn run_loop(
             KeyCode::Char('?') => {
                 app.help = !app.help;
             }
+            // While the key sheet is open nothing else happens. A capture is
+            // an explicit action and must never be a side effect of a key
+            // pressed to read the keys.
+            _ if app.help => {}
             KeyCode::Char('c') => {
                 if app.overlay.is_some() {
                     continue;
@@ -137,16 +141,16 @@ fn run_loop(
                 app.set_events(events);
                 app.report("The ledger was refreshed.");
             }
-            KeyCode::Char('j') | KeyCode::Down => {
-                if app.overlay.is_none() {
-                    app.select_next();
-                }
-            }
-            KeyCode::Char('k') | KeyCode::Up => {
-                if app.overlay.is_none() {
-                    app.select_previous();
-                }
-            }
+            // The arrows move the selection in the ledger and scroll the
+            // recognized text in the overlay.
+            KeyCode::Char('j') | KeyCode::Down => match app.overlay.as_mut() {
+                Some(overlay) => overlay.scroll_by(1),
+                None => app.select_next(),
+            },
+            KeyCode::Char('k') | KeyCode::Up => match app.overlay.as_mut() {
+                Some(overlay) => overlay.scroll_by(-1),
+                None => app.select_previous(),
+            },
             KeyCode::Enter => {
                 if app.overlay.is_some() {
                     continue;
