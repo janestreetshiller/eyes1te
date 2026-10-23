@@ -57,7 +57,7 @@ The reproducible release bundle is written to `build/`:
 ./ops/ci.sh
 ```
 
-`ops/ci.sh` runs the same steps as the continuous integration workflow, and the pre-push hook runs it for you. Install the hook once per clone with `git config core.hooksPath .githooks`.
+`ops/ci.sh` runs format, check, test, clippy, release-build, and checksum verification directly on this Mac. It does not require GitHub Actions, a GitHub runner, or hosted minutes. GitHub Actions is disabled for this repository; the workflow file is historical, not a prerequisite for local work. The optional local pre-push hook uses this same script: `git config core.hooksPath .githooks`.
 
 ## Install
 
