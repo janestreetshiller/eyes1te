@@ -33,7 +33,20 @@ The terminal interface remains the canonical product surface. The overlay was ad
 - [x] Unsupported terminals receive the deterministic fallback, never a blank panel or a silent failure.
 - [x] Acceptance requires a screenshot of the running terminal dashboard with the overlay visibly open, plus the existing format, test, Clippy, release, checksum, and `doctor` gates.
 
-The overlay also shows the recognized text itself, held in memory for the life of the overlay and never written to the ledger. Kitty's graphics protocol displays the sanitized PNG directly; every other terminal receives the half-block cell raster.
+The overlay also shows the recognized text itself, held in memory for the life of the overlay and never written to the ledger. The capture is drawn through Kitty's graphics protocol, Sixel, or the iTerm2 inline image protocol, whichever the terminal actually supports, and through the half-block cell raster everywhere else.
+
+## Completed — the Ouros surface
+
+The dashboard was rebuilt on the Ouros identity rather than left as a generic dark panel.
+
+- [x] The palette is the official Ouros theme kit, so eyes1te reads as part of the same family as the Ouros terminal, bar, and website. The accent is reserved for signal.
+- [x] The wordmark is drawn in half blocks from a visible pixel bitmap, so it survives every terminal and can be reviewed in source.
+- [x] The ledger is selectable. `↑`/`↓` and `j`/`k` move through it, and `Enter` opens a retained observation without capturing a new one.
+- [x] The surface shows outcomes and never mechanism. A dedicated projection layer builds every visible value, so a path, an identifier, a complete digest, or a raw error chain has nowhere to reach the screen.
+- [x] The terminal is asked what it can do, through the cell-size query and the device identity query, rather than trusted to describe itself through environment variables.
+- [x] `EYES1TE_ASCII=1` forces the plain raster path.
+
+Background capture, hidden polling, cloud OCR, automatic upload, and a duplicate GUI implementation remain out of scope.
 
 ## Completed — artifact verification
 

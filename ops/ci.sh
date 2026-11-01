@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Shared local and CI gates. This mirrors .github/workflows/ci.yml step for
-# step, so the local result and the remote result answer the same question.
+# Local verification: no GitHub Actions, registered runner, or hosted minutes.
+# The historical workflow is disabled; this script remains directly runnable.
 #
 # Usage:
 #   ops/ci.sh

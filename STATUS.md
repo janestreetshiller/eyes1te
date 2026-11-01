@@ -1,6 +1,6 @@
 # eyes1te Status
 
-**Stage:** canonical v1.0.0
+**Stage:** canonical v1.1.0
 
 **Product:** functional native macOS terminal application
 
@@ -8,7 +8,7 @@
 
 **Event schema:** v1
 
-**Canonical working copy:** `/Users/main/Documents/Documents - crw’s Mac mini/Workspace & Knowledge/Workspace/eyes1te`
+**Canonical working copy:** `/Users/main/Code/tools/eyes1te`
 
 ## Verified on the target Mac
 
@@ -28,8 +28,9 @@ Runtime smoke-test artifacts were isolated under `/tmp` and deleted after verifi
 
 ## Canonical surfaces
 
-- Native CLI and interactive Ratatui dashboard.
-- Capture overlay with the sanitized image, the recognized text, and the provenance identity.
+- Native CLI and interactive Ratatui dashboard, rebuilt on the Ouros identity with a half-block wordmark, metric tiles, a selectable ledger, and a keycap footer.
+- Capture overlay with the sanitized image, the recognized text, and the provenance identity, drawn through Kitty, Sixel, or iTerm2 graphics, and through a deterministic half-block raster everywhere else.
+- A surface that shows outcomes and never mechanism: no paths, no identifiers, no complete digests, no framework names, no raw error chains.
 - Stable JSON for inspect, capture, history, verify, and doctor workflows.
 - Private JSONL event ledger and explicit sanitized artifact vault.
 - `eyes1te verify` proves the vault still matches the ledger.
