@@ -8,11 +8,7 @@
 
 # eyes1te
 
-**Canonical source:** `janestreetshiller/eyes1te` (private)  
-**Working copy:** `/Users/main/Documents/Documents - crw’s Mac mini/Workspace & Knowledge/Workspace/eyes1te`  
-**Promoted:** 2026-08-07.
-
-**Look first. Touch second.** eyes1te is a privacy-first macOS inspection layer that captures or accepts an image, validates its real payload, creates a metadata-free canonical representation, records SHA-256 provenance, and optionally performs on-device Apple Vision OCR.
+eyes1te is a macOS inspection tool that captures or accepts an image, validates and re-encodes it as a metadata-free PNG, records SHA-256 provenance, and optionally runs on-device Apple Vision OCR.
 
 The repository is the canonical standalone implementation. It does not require the unfinished `s0cial call`, db3, or shared-policy projects to work.
 
@@ -120,4 +116,4 @@ Override it with `--home <directory>` or `EYES1TE_HOME` for testing and isolated
 
 Current canonical release: **1.0.0**. See [STATUS.md](STATUS.md) and [CHANGELOG.md](CHANGELOG.md).
 
-The next scoped conference iteration keeps the terminal interface canonical and adds an explicit visual screencap overlay. See [ROADMAP.md](ROADMAP.md) for the bounded interaction, privacy, fallback, and screenshot-evidence requirements.
+See [ROADMAP.md](ROADMAP.md) for planned work and its privacy, fallback, and verification requirements.
