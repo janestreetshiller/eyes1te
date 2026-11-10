@@ -26,7 +26,7 @@ infer = "0.19"
 libc = "0.2"
 objc2 = "0.6"
 objc2-foundation = { version = "0.3", default-features = false, features = ["NSArray", "NSData", "NSDictionary", "NSError", "NSObject", "NSString", "NSURL"] }
-objc2-vision = { version = "0.3", default-features = false, features = ["VNObservation", "VNRecognizeTextRequest", "VNRequest", "VNRequestHandler", "VNTypes"] }
+objc2-vision = { version = "0.3", default-features = false, features = ["objc2-core-foundation", "VNObservation", "VNRecognizeTextRequest", "VNRequest", "VNRequestHandler", "VNTypes"] }
 ratatui = "0.30"
 screencapturekit = { version = "11", features = ["macos_14_0"] }
 serde = { version = "1.0", features = ["derive"] }

@@ -35,7 +35,7 @@ See the [visual pipeline](assets/pipeline.svg).
 
 | Module | Responsibility |
 |---|---|
-| `capture` | ScreenCaptureKit display enumeration and one-shot PNG capture |
+| `capture` | ScreenCaptureKit display/window enumeration and one-shot PNG capture |
 | `perception` | Limits, type detection, decode, sanitization, hashing, orchestration |
 | `ocr` | Apple Vision text recognition against sanitized pixels |
 | `model` | Stable schema-v1 event and doctor structures |

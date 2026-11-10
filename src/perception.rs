@@ -79,7 +79,7 @@ pub fn inspect_path(
         None
     };
 
-    let (ocr_summary, ocr_text) = if options.run_ocr {
+    let (ocr_summary, ocr_text, ocr_lines) = if options.run_ocr {
         let temporary;
         let ocr_path = if let Some(path) = artifact_path.as_ref() {
             path.as_path()
@@ -116,9 +116,9 @@ pub fn inspect_path(
             mean_confidence,
             text_sha256: sha256(text.as_bytes()),
         };
-        (Some(summary), Some(text))
+        (Some(summary), Some(text), Some(lines))
     } else {
-        (None, None)
+        (None, None, None)
     };
 
     let source_label = options.source_label.unwrap_or_else(|| {
@@ -146,7 +146,11 @@ pub fn inspect_path(
         warnings: analysis.warnings,
     };
     store::append(paths, &event)?;
-    Ok(InspectionOutcome { event, ocr_text })
+    Ok(InspectionOutcome {
+        event,
+        ocr_text,
+        ocr_lines,
+    })
 }
 
 fn analyze(bytes: &[u8], extension: Option<&str>) -> Result<Analysis> {

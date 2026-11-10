@@ -55,9 +55,14 @@ pub fn recognize(path: &Path, level: RecognitionLevel) -> Result<Vec<OcrLine>> {
             continue;
         }
         let candidate: Retained<_> = candidates.objectAtIndex(0);
+        let bounds = unsafe { observation.boundingBox() };
         lines.push(OcrLine {
             text: candidate.string().to_string(),
             confidence: candidate.confidence(),
+            x: Some(bounds.origin.x),
+            y: Some(bounds.origin.y),
+            width: Some(bounds.size.width),
+            height: Some(bounds.size.height),
         });
     }
     Ok(lines)

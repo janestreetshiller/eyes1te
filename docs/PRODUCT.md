@@ -11,6 +11,7 @@ A user can:
 - launch a legible terminal dashboard;
 - discover capture readiness and display indexes;
 - capture a complete display through ScreenCaptureKit;
+- list shareable windows and capture one window by ScreenCaptureKit id;
 - inspect PNG, JPEG, GIF, TIFF, BMP, WebP, and AVIF images;
 - reject unknown, oversized, over-dimensioned, or undecodable payloads;
 - compare the original SHA-256 with the sanitized-pixel SHA-256;

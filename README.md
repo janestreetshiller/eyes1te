@@ -85,7 +85,9 @@ Copies the release binary to `~/.local/opt/eyes1te/eyes1te` and links it into `~
 ./build/eyes1te doctor                             # readiness and display indexes
 ./build/eyes1te inspect ~/Desktop/input.png        # inspect without retaining pixels
 ./build/eyes1te inspect ~/Desktop/input.png --retain --ocr
+./build/eyes1te windows                            # shareable window ids
 ./build/eyes1te capture --display 0                # sanitized result retained
+./build/eyes1te capture --window 12345 --ocr       # one window, OCR returned
 ./build/eyes1te verify                             # re-hash vault against ledger
 ./build/eyes1te --json history --limit 20          # stable agent-facing output
 ```

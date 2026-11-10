@@ -57,6 +57,7 @@ Background capture, hidden polling, cloud OCR, automatic upload, and a duplicate
 
 ## Reasonable future product work
 
+- [x] Window listing and one-shot window capture through ScreenCaptureKit.
 - [ ] Window and region selection through Apple's native content picker.
 - [ ] User-defined retention windows with dry-run and explicit confirmation.
 - [ ] Signed and notarized `.app` wrapper while retaining the Rust core and CLI.

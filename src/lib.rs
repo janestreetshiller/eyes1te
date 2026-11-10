@@ -13,6 +13,6 @@ pub mod tui;
 pub mod ui;
 pub mod verify;
 
-pub use model::{DoctorReport, InspectionOutcome, PerceptionEvent};
+pub use model::{DoctorReport, InspectionOutcome, PerceptionEvent, WindowRecord, WindowsReport};
 pub use paths::AppPaths;
 pub use surface::{EventCard, Outcome};

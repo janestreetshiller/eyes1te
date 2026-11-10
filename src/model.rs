@@ -16,6 +16,8 @@ pub mod failure {
     pub const SCREEN_RECORDING: &str = "screen-recording-unavailable";
     /// The requested display is not attached.
     pub const NO_SUCH_DISPLAY: &str = "no-such-display";
+    /// The requested window is not shareable.
+    pub const NO_SUCH_WINDOW: &str = "no-such-window";
     /// The private store could not be written.
     pub const STORE_UNWRITABLE: &str = "store-unwritable";
 }
@@ -38,6 +40,15 @@ pub struct ValidationCheck {
 pub struct OcrLine {
     pub text: String,
     pub confidence: f32,
+    /// Normalized Vision bounding box, origin at the bottom-left of the image.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub x: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub y: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -72,6 +83,29 @@ pub struct InspectionOutcome {
     pub event: PerceptionEvent,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ocr_text: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ocr_lines: Option<Vec<OcrLine>>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct WindowRecord {
+    pub window_id: u32,
+    pub title: String,
+    pub application_name: String,
+    pub bundle_identifier: String,
+    pub pid: i32,
+    pub layer: i32,
+    pub on_screen: bool,
+    pub width: f64,
+    pub height: f64,
+    pub x: f64,
+    pub y: f64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct WindowsReport {
+    pub schema_version: u32,
+    pub windows: Vec<WindowRecord>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

@@ -6,6 +6,10 @@ All notable changes are documented here. The format follows Keep a Changelog pri
 
 ### Added
 
+- `eyes1te windows` lists shareable layer-0 windows with ScreenCaptureKit ids, pid, application, and frame.
+- `eyes1te capture --window <id>` captures one window through ScreenCaptureKit, then runs the same sanitize/hash/OCR pipeline as display capture.
+- OCR JSON now includes normalized Vision bounding boxes on each line so a host can map text without a second recognizer.
+
 - The terminal surface was rebuilt on the Ouros identity: a half-block `EYES1TE` wordmark, a status strip, three metric tiles with a live activity meter, a selectable perception ledger, and a keycap footer. The palette is the official Ouros theme kit, so eyes1te now reads as part of the same family as the Ouros terminal, bar, and website.
 - Wide terminal graphics acceptance. A capture is shown through the Kitty graphics protocol, Sixel, or the iTerm2 inline image protocol, whichever the terminal actually supports, and every other terminal receives the deterministic half-block raster. Kitty is preferred because it can place a picture over the cells beneath it and resize it without another upload.
 - The terminal now asks the terminal itself what it can do: `CSI 16 t` for the cell size in pixels and `CSI c` for the terminal's own capability list, which is how Sixel support is found in terminals that do not name it in their environment.

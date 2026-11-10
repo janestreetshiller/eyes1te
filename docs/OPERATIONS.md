@@ -42,6 +42,8 @@ Apple requires restart after first permission grant. eyes1te does not attempt to
 ./build/eyes1te doctor                 # lists display indexes
 ./build/eyes1te capture --display 0
 ./build/eyes1te capture --display 1 --ocr
+./build/eyes1te windows --app "Ouros X"
+./build/eyes1te capture --window 12345 --ocr
 ```
 
 Captures are always retained as sanitized PNGs because capture is an explicit artifact-producing action. OCR plaintext is printed to the invoking process but excluded from `events.jsonl`.
