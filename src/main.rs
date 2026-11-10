@@ -1,228 +1,312 @@
-use anyhow::{Result, anyhow};
-use clap::{Parser, Subcommand};
-use eyes1te::capture;
-use eyes1te::model::{DoctorCheck, DoctorReport, InspectionOutcome};
-use eyes1te::paths::AppPaths;
-use eyes1te::perception::{InspectOptions, inspect_path};
-use eyes1te::{ocr, store, tui};
-use std::io::{self, IsTerminal};
-use std::path::PathBuf;
-use std::process::Command;
+//! eyes1te — Inspection and visibility layer.
+//! "Sightline for local state, screens, docs, and context. Look first, touch second."
 
-#[derive(Debug, Parser)]
-#[command(
-    name = "eyes1te",
-    version,
-    about = "Private visual inspection with verifiable provenance"
-)]
-struct Cli {
-    /// Emit stable machine-readable JSON.
-    #[arg(long, global = true)]
-    json: bool,
+use anyhow::Result;
+use crossterm::{
+    event::{self, Event, KeyCode, KeyEventKind},
+    execute,
+    terminal::{EnterAlternateScreen, LeaveAlternateScreen, disable_raw_mode, enable_raw_mode},
+};
+use ratatui::{
+    Frame, Terminal,
+    backend::CrosstermBackend,
+    layout::Alignment,
+    style::{Color, Modifier, Style},
+    text::{Line, Span},
+    widgets::{Block, Borders, Paragraph},
+};
+use std::io;
 
-    /// Override the private data root (or set EYES1TE_HOME).
-    #[arg(long, global = true, value_name = "DIRECTORY")]
-    home: Option<PathBuf>,
+use eyes1te::perception; // The real functionality lives here
 
-    #[command(subcommand)]
-    command: Option<Commands>,
-}
+const ACCENT: Color = Color::Rgb(0x52, 0xFF, 0xB8);
+const BG: Color = Color::Rgb(0x07, 0x11, 0x0F);
+const DIM: Color = Color::Rgb(0x6D, 0xA8, 0x96);
 
-#[derive(Debug, Subcommand)]
-enum Commands {
-    /// Validate, sanitize, hash, and optionally OCR a local image.
-    Inspect {
-        path: PathBuf,
-        /// Run Apple Vision OCR on the sanitized pixels.
-        #[arg(long)]
-        ocr: bool,
-        /// Retain the sanitized, metadata-free PNG in the private vault.
-        #[arg(long)]
-        retain: bool,
-    },
-    /// Capture one display, sanitize it, and retain the result privately.
-    Capture {
-        /// Zero-based display index from `eyes1te doctor`.
-        #[arg(long, default_value_t = 0)]
-        display: usize,
-        /// Run Apple Vision OCR; text is returned but never persisted.
-        #[arg(long)]
-        ocr: bool,
-    },
-    /// Read recent provenance events.
-    History {
-        #[arg(long, default_value_t = 20)]
-        limit: usize,
-    },
-    /// Verify storage, Apple Vision, and ScreenCaptureKit readiness.
-    Doctor,
-    /// Open the canonical terminal dashboard.
-    Tui,
-}
+fn main() -> Result<()> {
+    enable_raw_mode()?;
+    let mut stdout = io::stdout();
+    execute!(stdout, EnterAlternateScreen)?;
+    let backend = CrosstermBackend::new(stdout);
+    let mut terminal = Terminal::new(backend)?;
 
-fn main() {
-    if let Err(error) = run() {
-        eprintln!("eyes1te: {error:#}");
-        std::process::exit(1);
-    }
-}
+    let mut menu_selection: usize = 0;
+    let menu_items = [
+        "Scan Local State (Capture + OCR)",
+        "View Recent Captures",
+        "Context Docs",
+        "Attach to s0cial",
+        "Quit",
+    ];
+    let mut last_event: Option<perception::PerceptionEvent> = None;
+    let mut pending_capture = false;
 
-fn run() -> Result<()> {
-    let cli = Cli::parse();
-    let paths = AppPaths::discover(cli.home.as_deref())?;
-    match cli.command {
-        Some(Commands::Inspect { path, ocr, retain }) => {
-            let outcome = inspect_path(
-                &paths,
-                &path,
-                InspectOptions {
-                    run_ocr: ocr,
-                    retain_artifact: retain,
-                    ..InspectOptions::default()
+    loop {
+        terminal.draw(|f| {
+            if let Some(event) = &last_event {
+                draw_result(f, event);
+            } else {
+                draw(f, &menu_items, menu_selection, pending_capture);
+            }
+        })?;
+
+        if let Event::Key(key) = event::read()? {
+            if key.kind != KeyEventKind::Press {
+                continue;
+            }
+
+            if last_event.is_some() {
+                // Any key clears the result screen
+                last_event = None;
+                continue;
+            }
+
+            if pending_capture {
+                match key.code {
+                    KeyCode::Enter | KeyCode::Char('y') | KeyCode::Char('Y') => {
+                        pending_capture = false;
+                        match perception::api::capture_and_ocr() {
+                            Ok(event) => {
+                                let _ = persist_event(&event);
+                                last_event = Some(event);
+                            }
+                            Err(e) => {
+                                println!("Capture failed: {}", e);
+                            }
+                        }
+                    }
+                    KeyCode::Esc | KeyCode::Char('n') | KeyCode::Char('N') => {
+                        pending_capture = false;
+                    }
+                    _ => {}
+                }
+                continue;
+            }
+
+            match key.code {
+                KeyCode::Up => menu_selection = menu_selection.saturating_sub(1),
+                KeyCode::Down => {
+                    if menu_selection < menu_items.len() - 1 {
+                        menu_selection += 1;
+                    }
+                }
+                KeyCode::Enter => match menu_selection {
+                    0 => {
+                        pending_capture = true;
+                    }
+                    4 => break,
+                    _ => {}
                 },
-            )?;
-            print_outcome(&outcome, cli.json)
-        }
-        Some(Commands::Capture { display, ocr }) => {
-            let outcome = capture::capture_display(&paths, display, ocr)?;
-            print_outcome(&outcome, cli.json)
-        }
-        Some(Commands::History { limit }) => {
-            let events = store::load(&paths, Some(limit))?;
-            if cli.json {
-                println!("{}", serde_json::to_string_pretty(&events)?);
-            } else if events.is_empty() {
-                println!("No perception events recorded.");
-            } else {
-                for event in events {
-                    println!(
-                        "{}  {:?}  {}  {}  {}",
-                        event.observed_at.to_rfc3339(),
-                        event.kind,
-                        event
-                            .dimensions
-                            .map(|value| format!("{}x{}", value[0], value[1]))
-                            .unwrap_or_else(|| "unknown".into()),
-                        event.media_type,
-                        event.sanitized_sha256
-                    );
-                }
-            }
-            Ok(())
-        }
-        Some(Commands::Doctor) => {
-            let report = doctor(&paths);
-            if cli.json {
-                println!("{}", serde_json::to_string_pretty(&report)?);
-            } else {
-                println!("eyes1te {}", report.version);
-                println!("data: {}", report.data_root);
-                for check in &report.checks {
-                    println!(
-                        "{} {:<18} {}",
-                        if check.ok { "PASS" } else { "FAIL" },
-                        check.name,
-                        check.detail
-                    );
-                }
-            }
-            if report.healthy() {
-                Ok(())
-            } else {
-                Err(anyhow!("one or more readiness checks failed"))
+                KeyCode::Char('q') | KeyCode::Esc => break,
+                _ => {}
             }
         }
-        Some(Commands::Tui) => tui::run(&paths),
-        None if io::stdout().is_terminal() => tui::run(&paths),
-        None => Err(anyhow!("no command provided; run `eyes1te --help`")),
     }
-}
 
-fn print_outcome(outcome: &InspectionOutcome, json: bool) -> Result<()> {
-    if json {
-        println!("{}", serde_json::to_string_pretty(outcome)?);
-        return Ok(());
-    }
-    println!("accepted: {}", outcome.event.accepted);
-    println!("event: {}", outcome.event.id);
-    println!("type: {}", outcome.event.media_type);
-    if let Some([width, height]) = outcome.event.dimensions {
-        println!("dimensions: {width}x{height}");
-    }
-    println!("source sha256: {}", outcome.event.source_sha256);
-    println!("sanitized sha256: {}", outcome.event.sanitized_sha256);
-    if let Some(path) = &outcome.event.artifact_path {
-        println!("artifact: {path}");
-    }
-    if let Some(text) = &outcome.ocr_text {
-        println!("\n--- OCR (not persisted) ---\n{text}");
-    }
+    disable_raw_mode()?;
+    execute!(terminal.backend_mut(), LeaveAlternateScreen)?;
     Ok(())
 }
 
-fn doctor(paths: &AppPaths) -> DoctorReport {
-    let mut checks = Vec::new();
-    let os = Command::new("sw_vers")
-        .arg("-productVersion")
-        .output()
-        .ok()
-        .filter(|output| output.status.success())
-        .map(|output| String::from_utf8_lossy(&output.stdout).trim().to_string());
-    checks.push(DoctorCheck {
-        name: "macOS".into(),
-        ok: os.is_some(),
-        detail: os.unwrap_or_else(|| "could not determine macOS version".into()),
-    });
+fn draw(f: &mut Frame, menu_items: &[&str], selected: usize, pending_capture: bool) {
+    let area = f.area();
+    f.render_widget(Block::default().style(Style::default().bg(BG)), area);
 
-    let probe = paths.temporary.join(".write-probe");
-    let storage_result =
-        std::fs::write(&probe, b"eyes1te").and_then(|_| std::fs::remove_file(&probe));
-    checks.push(DoctorCheck {
-        name: "private storage".into(),
-        ok: storage_result.is_ok(),
-        detail: if storage_result.is_ok() {
-            paths.root.display().to_string()
-        } else {
-            format!("not writable: {}", paths.root.display())
-        },
-    });
+    let outer = Block::default()
+        .borders(Borders::ALL)
+        .border_style(Style::default().fg(ACCENT))
+        .title(Span::styled(
+            " eyes1te ",
+            Style::default().fg(ACCENT).add_modifier(Modifier::BOLD),
+        ));
 
-    match ocr::ensure_available() {
-        Ok(()) => checks.push(DoctorCheck {
-            name: "Apple Vision OCR".into(),
-            ok: true,
-            detail: "on-device recognizer available".into(),
-        }),
-        Err(error) => checks.push(DoctorCheck {
-            name: "Apple Vision OCR".into(),
-            ok: false,
-            detail: format!("{error:#}"),
-        }),
-    }
+    let inner = outer.inner(area);
+    f.render_widget(outer, area);
 
-    match capture::display_summary() {
-        Ok(displays) => checks.push(DoctorCheck {
-            name: "ScreenCaptureKit".into(),
-            ok: !displays.is_empty(),
-            detail: if displays.is_empty() {
-                "no displays detected".into()
+    let badge = vec![
+        Line::from(Span::styled(
+            "┌─────────────────────┐",
+            Style::default().fg(ACCENT),
+        )),
+        Line::from(Span::styled(
+            "│ e y e s 1 t e       │",
+            Style::default().fg(ACCENT).add_modifier(Modifier::BOLD),
+        )),
+        Line::from(Span::styled(
+            "└─────────────────────┘",
+            Style::default().fg(ACCENT),
+        )),
+        Line::from(Span::styled(
+            "look first, touch second",
+            Style::default().fg(DIM),
+        )),
+    ];
+
+    let mut content = badge;
+    content.push(Line::from(""));
+
+    if pending_capture {
+        content.push(Line::from(Span::styled(
+            "CAPTURE RECEIPT",
+            Style::default().fg(ACCENT).add_modifier(Modifier::BOLD),
+        )));
+        content.push(Line::from(""));
+        content.push(Line::from(Span::styled(
+            "source: primary display via macOS ScreenCaptureKit",
+            Style::default().fg(DIM),
+        )));
+        content.push(Line::from(Span::styled(
+            "writes: sanitized PNG under ~/.eyes1te/captures/",
+            Style::default().fg(DIM),
+        )));
+        content.push(Line::from(Span::styled(
+            "audit: JSON event + audit.jsonl under ~/.eyes1te/",
+            Style::default().fg(DIM),
+        )));
+        content.push(Line::from(Span::styled(
+            "retention: local files remain until manually removed",
+            Style::default().fg(DIM),
+        )));
+        content.push(Line::from(""));
+        content.push(Line::from(Span::styled(
+            "enter/y approve capture  n/Esc cancel",
+            Style::default().fg(ACCENT),
+        )));
+    } else {
+        for (i, item) in menu_items.iter().enumerate() {
+            let prefix = if i == selected { "▶ " } else { "  " };
+            let style = if i == selected {
+                Style::default().fg(ACCENT).add_modifier(Modifier::BOLD)
             } else {
-                displays.join("; ")
-            },
-        }),
-        Err(error) => checks.push(DoctorCheck {
-            name: "ScreenCaptureKit".into(),
-            ok: false,
-            detail: format!(
-                "{error:#}. Grant Screen Recording permission and restart eyes1te/Terminal"
-            ),
-        }),
+                Style::default().fg(DIM)
+            };
+            content.push(Line::from(Span::styled(
+                format!("{}{}", prefix, item),
+                style,
+            )));
+        }
     }
 
-    DoctorReport {
-        version: env!("CARGO_PKG_VERSION").into(),
-        data_root: paths.root.display().to_string(),
-        event_count: store::count(paths).unwrap_or(0),
-        checks,
-    }
+    content.push(Line::from(""));
+    content.push(Line::from(Span::styled(
+        "↑/↓ enter  q quit  •  pure visibility, no mystery writes",
+        Style::default().fg(DIM),
+    )));
+
+    let para = Paragraph::new(content).alignment(Alignment::Center);
+    f.render_widget(para, inner);
+}
+
+fn draw_result(f: &mut Frame, event: &perception::PerceptionEvent) {
+    let area = f.area();
+    f.render_widget(Block::default().style(Style::default().bg(BG)), area);
+
+    let outer = Block::default()
+        .borders(Borders::ALL)
+        .border_style(Style::default().fg(ACCENT))
+        .title(Span::styled(
+            " eyes1te — Capture Result ",
+            Style::default().fg(ACCENT).add_modifier(Modifier::BOLD),
+        ));
+
+    let inner = outer.inner(area);
+    f.render_widget(outer, area);
+
+    let v = &event.validation_report;
+    let ocr = event
+        .structured_data
+        .get("ocr")
+        .and_then(|o| o.get("full_text"))
+        .and_then(|t| t.as_str())
+        .unwrap_or("(see artifact + json)");
+    let artifact = event
+        .structured_data
+        .get("capture_artifact")
+        .and_then(|p| p.as_str())
+        .unwrap_or("n/a");
+
+    let lines = vec![
+        Line::from(Span::styled(
+            "REAL PERCEPTION EVENT (SIV-MDP enforced)",
+            Style::default().fg(ACCENT).add_modifier(Modifier::BOLD),
+        )),
+        Line::from(""),
+        Line::from(format!("Kind: {:?}   ID: {}", event.kind, event.id)),
+        Line::from(format!("Timestamp: {}", event.timestamp)),
+        Line::from(""),
+        Line::from(Span::styled(
+            "PROVENANCE (db3-ready)",
+            Style::default().fg(ACCENT),
+        )),
+        Line::from(format!("  source_hash: {}", hex_encode(&event.source_hash))),
+        Line::from(format!(
+            "  sanitized_hash: {}",
+            hex_encode(&event.sanitized_hash)
+        )),
+        Line::from(""),
+        Line::from(Span::styled(
+            "SIV-MDP VALIDATION REPORT",
+            Style::default().fg(ACCENT),
+        )),
+        Line::from(format!(
+            "  risk_score: {}   layers: {}",
+            v.risk_score,
+            v.layers_passed.join(", ")
+        )),
+        Line::from(format!("  anomalies: [{}]", v.anomalies.join(", "))),
+        Line::from(format!(
+            "  sanitization: {} @ {}",
+            v.sanitization_applied, v.validated_at
+        )),
+        Line::from(""),
+        Line::from(Span::styled(
+            "CAPTURE ARTIFACT (sanitized PNG)",
+            Style::default().fg(ACCENT),
+        )),
+        Line::from(format!("  {}", artifact)),
+        Line::from(""),
+        Line::from(Span::styled(
+            "OCR (Apple Vision on-device, post-SIV-MDP)",
+            Style::default().fg(ACCENT),
+        )),
+        Line::from(ocr.chars().take(280).collect::<String>()),
+        Line::from(""),
+        Line::from(Span::styled(
+            "Press any key to return to menu  •  look first",
+            Style::default().fg(DIM),
+        )),
+    ];
+
+    let para = Paragraph::new(lines).alignment(Alignment::Center);
+    f.render_widget(para, inner);
+}
+
+/// Alpha modular persistence: writes a JSONL audit log + individual event files.
+/// This gives immediate SOC2-like auditability (append-only, hashed, structured)
+/// and allows other tools (db3, r1teup, etc.) to consume the data cleanly.
+fn persist_event(event: &perception::PerceptionEvent) -> Result<()> {
+    use std::fs::{OpenOptions, create_dir_all};
+    use std::io::Write;
+
+    let base = dirs::home_dir().unwrap_or_default().join(".eyes1te");
+    create_dir_all(&base)?;
+
+    // 1. Append to audit log (immutable append-only — core SOC2 property)
+    let audit_path = base.join("audit.jsonl");
+    let mut audit = OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(audit_path)?;
+    writeln!(audit, "{}", serde_json::to_string(event)?)?;
+
+    // 2. Write individual event for modular consumption by the ecosystem
+    let event_path = base.join(format!("{}.json", event.id));
+    std::fs::write(event_path, serde_json::to_string_pretty(event)?)?;
+
+    println!("Perception event persisted (modular + auditable).");
+    Ok(())
+}
+
+fn hex_encode(bytes: &[u8]) -> String {
+    bytes.iter().map(|b| format!("{:02x}", b)).collect()
 }

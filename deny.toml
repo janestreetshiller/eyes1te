@@ -1,0 +1,47 @@
+# cargo-deny configuration for bytes workspace
+# https://embarkstudios.github.io/cargo-deny/
+# Applied per RUST_PROJECT_STANDARD.md supply-chain baseline
+
+[graph]
+targets = [
+    { triple = "aarch64-apple-darwin" },
+    # Add x86_64 when we decide to support Intel Macs explicitly
+]
+
+[advisories]
+ignore = [
+    # Add any temporary advisories here with justification + expiry date.
+    # Example: "RUSTSEC-XXXX-XXXX", # reason, expires 2026-07-01
+]
+
+[licenses]
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-3-Clause",
+    "BSD-2-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-DFS-2016",
+    "Unicode-3.0",
+    "CC0-1.0",
+]
+confidence-threshold = 0.95
+private = { ignore = true }
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+highlight = "all"
+workspace-default-features = "allow"
+external-default-features = "allow"
+
+[[bans.deny]]
+name = "ring"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-git = []
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

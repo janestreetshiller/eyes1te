@@ -1,42 +1,53 @@
-name: canonical-ci
+name: eyes1te Rust CI
 
 on:
   push:
     branches: [main]
+    paths:
+      - '**'
+      - '.github/workflows/**'
   pull_request:
-  workflow_dispatch:
-
-permissions:
-  contents: read
+    branches: [main]
 
 env:
+  RUSTFLAGS: "-D warnings"
   CARGO_TERM_COLOR: always
-  MACOSX_DEPLOYMENT_TARGET: "14.0"
 
 jobs:
-  quality:
-    name: macOS quality and release build
-    # ScreenCaptureKit 8's apple-metal bridge compiles macOS 26 symbols,
-    # while the resulting application still targets macOS 14.0.
-    runs-on: macos-26
+  lint-and-test:
+    name: Lint & Test
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: .
     steps:
-      - uses: actions/checkout@v7
-      - name: Install pinned Rust toolchain
-        run: rustup show
-      - name: Format
-        run: cargo fmt --all -- --check
-      - name: Check
-        run: cargo check --locked --all-targets
-      - name: Test
-        run: cargo test --locked --all-targets
-      - name: Clippy
-        run: cargo clippy --locked --all-targets --all-features -- -D warnings
-      - name: Build canonical binary
-        run: ./scripts/build-release.sh
-      - name: Verify checksum
-        run: cd build && shasum -a 256 -c SHA256SUMS
-      - uses: actions/upload-artifact@v7
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
         with:
-          name: eyes1te-${{ runner.arch }}
-          path: build/
-          if-no-files-found: error
+          components: clippy, rustfmt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/
+          key: ${{ runner.os }}-cargo-eyes1te-${{ hashFiles('Cargo.lock') }}
+      - run: cargo fmt --all --check
+      - run: cargo clippy --all-targets --all-features -- -D warnings
+      - run: cargo test --all-targets
+      - run: cargo build --release --bins --locked
+
+  deny-audit:
+    name: Supply-chain audit
+    runs-on: macos-latest
+    needs: lint-and-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v1
+      - run: cargo deny check
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true

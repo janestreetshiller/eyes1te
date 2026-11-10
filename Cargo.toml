@@ -1,45 +1,71 @@
-[package]
-name = "eyes1te"
-version = "1.0.0"
-edition = "2024"
-rust-version = "1.96"
-authors = ["s0cial Capital"]
-description = "A privacy-first inspection and provenance layer for macOS visual state."
-license = "UNLICENSED"
-publish = false
-repository = "https://github.com/janestreetshiller/eyes1te"
-keywords = ["macos", "screen-capture", "ocr", "provenance", "inspection"]
-categories = ["command-line-utilities", "multimedia::images"]
-
-[dependencies]
-anyhow = "1.0"
-chrono = { version = "0.4", features = ["serde"] }
-clap = { version = "4.5", features = ["derive"] }
-crossterm = "0.29"
-dirs = "6"
-hex = "0.4"
-image = { version = "0.25", default-features = false, features = ["avif", "bmp", "gif", "jpeg", "png", "tiff", "webp"] }
-infer = "0.19"
-objc2 = "0.6"
-objc2-foundation = { version = "0.3", default-features = false, features = ["NSArray", "NSData", "NSDictionary", "NSError", "NSObject", "NSString", "NSURL"] }
-objc2-vision = { version = "0.3", default-features = false, features = ["VNObservation", "VNRecognizeTextRequest", "VNRequest", "VNRequestHandler", "VNTypes"] }
-ratatui = "0.30"
-screencapturekit = { version = "8", features = ["macos_14_0"] }
-serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0"
-sha2 = "0.11"
-uuid = { version = "1", features = ["v4", "serde"] }
-
-[dev-dependencies]
-tempfile = "3"
-
 [[bin]]
 name = "eyes1te"
 path = "src/main.rs"
 
-# Rust 1.96 on the current macOS 27 toolchain cannot load optimized procedural
-# macro dylibs (E0463). Runtime crates remain fully release-optimized; only
-# build scripts and proc macros use the reliable unoptimized host profile.
-[profile.release.build-override]
-opt-level = 0
-strip = "none"
+[package]
+name = "eyes1te"
+version = "0.1.0"
+edition = "2024"
+authors = [ "s0cial Capital",]
+description = "Inspection and visibility layer for local state, screens, docs, and context."
+license = "UNLICENSED"
+publish = false
+
+[dependencies]
+crossterm = "0.29"
+anyhow = "1.0"
+image = "0.25.10"
+serde_json = "1.0"
+dirs = "5.0"
+infer = "0.16"
+sha2 = "0.10"
+hex = "0.4"
+objc2 = "0.5"
+
+[features]
+default = []
+native-capture = [ "dep:screencapturekit",]
+
+[dependencies.ratatui]
+version = "0.30"
+features = [ "serde",]
+
+[dependencies.screencapturekit]
+version = "6.0.1"
+features = [ "macos_14_0",]
+optional = true
+
+[dependencies.serde]
+version = "1.0"
+features = [ "derive",]
+
+[dependencies.uuid]
+version = "1.0"
+features = [ "v4", "serde",]
+
+[dependencies.chrono]
+version = "0.4"
+features = [ "serde",]
+
+[dependencies.objc2-foundation]
+version = "0.2"
+features = [ "NSArray", "NSString", "NSError", "NSURL", "NSDictionary",]
+
+[dependencies.objc2-vision]
+version = "0.2"
+features = [ "VNRecognizeTextRequest", "VNRequestHandler",]
+
+[lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+
+[lints.clippy]
+all = "warn"
+pedantic = "warn"
+module_name_repetitions = "allow"
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+panic = "abort"
+strip = "symbols"
