@@ -23,6 +23,8 @@ pub struct InspectOptions {
     pub source_label: Option<String>,
     pub retain_artifact: bool,
     pub run_ocr: bool,
+    /// Use the fast Apple Vision pass instead of the accurate one.
+    pub ocr_fast: bool,
 }
 
 impl Default for InspectOptions {
@@ -32,6 +34,7 @@ impl Default for InspectOptions {
             source_label: None,
             retain_artifact: false,
             run_ocr: false,
+            ocr_fast: false,
         }
     }
 }
@@ -76,7 +79,7 @@ pub fn inspect_path(
         None
     };
 
-    let (ocr_summary, ocr_text) = if options.run_ocr {
+    let (ocr_summary, ocr_text, ocr_lines) = if options.run_ocr {
         let temporary;
         let ocr_path = if let Some(path) = artifact_path.as_ref() {
             path.as_path()
@@ -85,7 +88,14 @@ pub fn inspect_path(
             write_private(&temporary, &analysis.sanitized)?;
             temporary.as_path()
         };
-        let recognized = ocr::recognize(ocr_path);
+        let recognized = ocr::recognize(
+            ocr_path,
+            if options.ocr_fast {
+                ocr::RecognitionLevel::Fast
+            } else {
+                ocr::RecognitionLevel::Accurate
+            },
+        );
         if artifact_path.is_none() {
             let _ = fs::remove_file(ocr_path);
         }
@@ -106,9 +116,9 @@ pub fn inspect_path(
             mean_confidence,
             text_sha256: sha256(text.as_bytes()),
         };
-        (Some(summary), Some(text))
+        (Some(summary), Some(text), Some(lines))
     } else {
-        (None, None)
+        (None, None, None)
     };
 
     let source_label = options.source_label.unwrap_or_else(|| {
@@ -136,7 +146,11 @@ pub fn inspect_path(
         warnings: analysis.warnings,
     };
     store::append(paths, &event)?;
-    Ok(InspectionOutcome { event, ocr_text })
+    Ok(InspectionOutcome {
+        event,
+        ocr_text,
+        ocr_lines,
+    })
 }
 
 fn analyze(bytes: &[u8], extension: Option<&str>) -> Result<Analysis> {

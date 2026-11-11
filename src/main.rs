@@ -4,7 +4,7 @@ use eyes1te::capture;
 use eyes1te::model::{DoctorCheck, DoctorReport, InspectionOutcome};
 use eyes1te::paths::AppPaths;
 use eyes1te::perception::{InspectOptions, inspect_path};
-use eyes1te::{ocr, store, tui};
+use eyes1te::{ocr, store, tui, verify};
 use std::io::{self, IsTerminal};
 use std::path::PathBuf;
 use std::process::Command;
@@ -36,6 +36,9 @@ enum Commands {
         /// Run Apple Vision OCR on the sanitized pixels.
         #[arg(long)]
         ocr: bool,
+        /// Use the fast recognition pass instead of the accurate one.
+        #[arg(long)]
+        fast: bool,
         /// Retain the sanitized, metadata-free PNG in the private vault.
         #[arg(long)]
         retain: bool,
@@ -43,12 +46,26 @@ enum Commands {
     /// Capture one display, sanitize it, and retain the result privately.
     Capture {
         /// Zero-based display index from `eyes1te doctor`.
-        #[arg(long, default_value_t = 0)]
-        display: usize,
+        #[arg(long)]
+        display: Option<usize>,
+        /// ScreenCaptureKit window id from `eyes1te windows`.
+        #[arg(long)]
+        window: Option<u32>,
         /// Run Apple Vision OCR; text is returned but never persisted.
         #[arg(long)]
         ocr: bool,
+        /// Use the fast recognition pass instead of the accurate one.
+        #[arg(long)]
+        fast: bool,
     },
+    /// List shareable on-layer windows.
+    Windows {
+        /// Filter by application name, bundle identifier, or title.
+        #[arg(long)]
+        app: Option<String>,
+    },
+    /// Verify retained artifacts against the provenance ledger.
+    Verify,
     /// Read recent provenance events.
     History {
         #[arg(long, default_value_t = 20)]
@@ -71,21 +88,88 @@ fn run() -> Result<()> {
     let cli = Cli::parse();
     let paths = AppPaths::discover(cli.home.as_deref())?;
     match cli.command {
-        Some(Commands::Inspect { path, ocr, retain }) => {
+        Some(Commands::Inspect {
+            path,
+            ocr,
+            fast,
+            retain,
+        }) => {
             let outcome = inspect_path(
                 &paths,
                 &path,
                 InspectOptions {
                     run_ocr: ocr,
+                    ocr_fast: fast,
                     retain_artifact: retain,
                     ..InspectOptions::default()
                 },
             )?;
             print_outcome(&outcome, cli.json)
         }
-        Some(Commands::Capture { display, ocr }) => {
-            let outcome = capture::capture_display(&paths, display, ocr)?;
+        Some(Commands::Capture {
+            display,
+            window,
+            ocr,
+            fast,
+        }) => {
+            if display.is_some() && window.is_some() {
+                return Err(anyhow!("capture accepts --display or --window, not both"));
+            }
+            let outcome = if let Some(window_id) = window {
+                capture::capture_window(&paths, window_id, ocr, fast)?
+            } else {
+                capture::capture_display(&paths, display.unwrap_or(0), ocr, fast)?
+            };
             print_outcome(&outcome, cli.json)
+        }
+        Some(Commands::Windows { app }) => {
+            let report = capture::list_windows(app.as_deref())?;
+            if cli.json {
+                println!("{}", serde_json::to_string_pretty(&report)?);
+            } else if report.windows.is_empty() {
+                println!("No shareable windows.");
+            } else {
+                for window in report.windows {
+                    println!(
+                        "{}  {}  {}  {}x{}  {}",
+                        window.window_id,
+                        window.pid,
+                        window.application_name,
+                        window.width.round() as u32,
+                        window.height.round() as u32,
+                        if window.title.is_empty() {
+                            "(untitled)"
+                        } else {
+                            window.title.as_str()
+                        }
+                    );
+                }
+            }
+            Ok(())
+        }
+        Some(Commands::Verify) => {
+            let report = verify::verify(&paths)?;
+            if cli.json {
+                println!("{}", serde_json::to_string_pretty(&report)?);
+            } else {
+                println!("events: {}", report.events);
+                println!("retained: {}", report.retained);
+                println!("intact: {}", report.intact);
+                println!("tampered: {}", report.tampered);
+                println!("missing: {}", report.missing);
+                println!("not retained: {}", report.not_retained);
+                for finding in report.failures() {
+                    println!(
+                        "{} {} {}",
+                        finding.state, finding.observed_at, finding.artifact_path
+                    );
+                }
+            }
+            if report.healthy() {
+                Ok(())
+            } else {
+                Err(anyhow!("artifact verification failed"))
+            }
         }
         Some(Commands::History { limit }) => {
             let events = store::load(&paths, Some(limit))?;

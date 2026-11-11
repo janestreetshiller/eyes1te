@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Run the full local gate before anything reaches the remote.
+#
+# The remote CI runs on the self-hosted runner on this Mac, so a broken push
+# would only fail after it was already sent. This keeps the failure local.
+set -euo pipefail
+ROOT="$(git rev-parse --show-toplevel)"
+exec "$ROOT/ops/ci.sh"

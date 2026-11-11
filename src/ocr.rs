@@ -10,8 +10,18 @@ use objc2_vision::{
 };
 use std::path::Path;
 
+/// The Apple Vision text recognition depth.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum RecognitionLevel {
+    /// Highest fidelity. Used for terminal output and archival reads.
+    Accurate,
+    /// Fast pass. Used by the live dashboard overlay, where latency matters
+    /// more than the last fraction of confidence.
+    Fast,
+}
+
 /// Runs Apple's on-device Vision recognizer. No image or OCR text leaves the Mac.
-pub fn recognize(path: &Path) -> Result<Vec<OcrLine>> {
+pub fn recognize(path: &Path, level: RecognitionLevel) -> Result<Vec<OcrLine>> {
     let text_path = path
         .to_str()
         .ok_or_else(|| anyhow!("OCR path is not valid UTF-8: {}", path.display()))?;
@@ -20,7 +30,10 @@ pub fn recognize(path: &Path) -> Result<Vec<OcrLine>> {
     let options = NSDictionary::<VNImageOption, AnyObject>::new();
 
     let request = VNRecognizeTextRequest::new();
-    request.setRecognitionLevel(VNRequestTextRecognitionLevel::Accurate);
+    request.setRecognitionLevel(match level {
+        RecognitionLevel::Accurate => VNRequestTextRecognitionLevel::Accurate,
+        RecognitionLevel::Fast => VNRequestTextRecognitionLevel::Fast,
+    });
     request.setUsesLanguageCorrection(true);
     request.setAutomaticallyDetectsLanguage(true);
 
@@ -42,9 +55,14 @@ pub fn recognize(path: &Path) -> Result<Vec<OcrLine>> {
             continue;
         }
         let candidate: Retained<_> = candidates.objectAtIndex(0);
+        let bounds = unsafe { observation.boundingBox() };
         lines.push(OcrLine {
             text: candidate.string().to_string(),
             confidence: candidate.confidence(),
+            x: Some(bounds.origin.x),
+            y: Some(bounds.origin.y),
+            width: Some(bounds.size.width),
+            height: Some(bounds.size.height),
         });
     }
     Ok(lines)
