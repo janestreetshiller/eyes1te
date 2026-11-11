@@ -35,6 +35,13 @@ All notable changes are documented here. The format follows Keep a Changelog pri
 
 ### Security
 
+- Recovered a standalone `deny.toml` supply-chain policy for Apple silicon:
+  no advisory exceptions, an explicit license allowlist, no unknown Git or
+  registry sources, no wildcard dependencies, and no `ring`. Run
+  `cargo deny check` with an installed cargo-deny tool for policy acceptance;
+  recovery does not claim a policy pass or alter the functional capture/OCR
+  implementation or canonical CI.
+
 - The terminal surface carries no filesystem path, no event identifier, and no complete digest. Only a short fingerprint of the sanitized digest is shown, which is enough to recognise a picture from its neighbours.
 
 ## [1.0.0] - 2026-07-13
