@@ -1,6 +1,6 @@
-# cargo-deny configuration for bytes workspace
+# cargo-deny configuration for eyes1te
 # https://embarkstudios.github.io/cargo-deny/
-# Applied per RUST_PROJECT_STANDARD.md supply-chain baseline
+# Standalone policy; canonical verification remains locally operated.
 
 [graph]
 targets = [
