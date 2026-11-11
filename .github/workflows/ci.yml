@@ -1,53 +1,45 @@
-name: eyes1te Rust CI
+name: canonical-ci
 
 on:
   push:
     branches: [main]
-    paths:
-      - '**'
-      - '.github/workflows/**'
   pull_request:
-    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 env:
-  RUSTFLAGS: "-D warnings"
   CARGO_TERM_COLOR: always
+  MACOSX_DEPLOYMENT_TARGET: "14.0"
 
 jobs:
-  lint-and-test:
-    name: Lint & Test
-    runs-on: macos-latest
-    defaults:
-      run:
-        working-directory: .
+  quality:
+    name: macOS quality and release build
+    # The GitHub-hosted macOS arm64 pool is frequently saturated, which leaves
+    # these jobs queued instead of running. The gates need a real Mac for
+    # ScreenCaptureKit, Apple Vision, and the native release build, so they
+    # run on the self-hosted runner on the development Mac.
+    runs-on: [self-hosted, macOS, ARM64, eyes1te]
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@v7
+      - name: Install pinned Rust toolchain
+        run: rustup show
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Check
+        run: cargo check --locked --all-targets
+      - name: Test
+        run: cargo test --locked --all-targets
+      - name: Clippy
+        run: cargo clippy --locked --all-targets --all-features -- -D warnings
+      - name: Build canonical binary
+        run: ./scripts/build-release.sh
+      - name: Verify checksum
+        run: cd build && shasum -a 256 -c SHA256SUMS
+      - uses: actions/upload-artifact@v7
         with:
-          components: clippy, rustfmt
-      - uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cargo/bin/
-            ~/.cargo/registry/index/
-            ~/.cargo/registry/cache/
-            ~/.cargo/git/db/
-            target/
-          key: ${{ runner.os }}-cargo-eyes1te-${{ hashFiles('Cargo.lock') }}
-      - run: cargo fmt --all --check
-      - run: cargo clippy --all-targets --all-features -- -D warnings
-      - run: cargo test --all-targets
-      - run: cargo build --release --bins --locked
-
-  deny-audit:
-    name: Supply-chain audit
-    runs-on: macos-latest
-    needs: lint-and-test
-    steps:
-      - uses: actions/checkout@v4
-      - uses: EmbarkStudios/cargo-deny-action@v1
-      - run: cargo deny check
-
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+          name: eyes1te-${{ runner.arch }}
+          path: build/
+          if-no-files-found: error

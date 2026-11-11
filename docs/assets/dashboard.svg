@@ -1,59 +1,207 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img" aria-labelledby="title desc">
-  <title id="title">eyes1te canonical terminal dashboard</title>
-  <desc id="desc">Dark visual inspection dashboard with ledger, captures, vault location, and provenance events.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071013"/><stop offset="1" stop-color="#0d1820"/></linearGradient>
-    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5adcc8"/><stop offset="1" stop-color="#75a7ff"/></linearGradient>
-    <filter id="shadow"><feDropShadow dx="0" dy="12" stdDeviation="20" flood-color="#000" flood-opacity=".42"/></filter>
-    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#5adcc8" stroke-opacity=".035"/></pattern>
-    <style>
-      .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}.label{font-size:15px;font-weight:700;letter-spacing:2.4px}.small{font-size:14px}.body{font-size:17px}.muted{fill:#76909c}.ink{fill:#d8e5eb}.teal{fill:#5adcc8}.amber{fill:#f0b95a}
-    </style>
-  </defs>
-  <rect width="1400" height="820" rx="28" fill="#030708"/>
-  <rect x="28" y="28" width="1344" height="764" rx="20" fill="url(#bg)" stroke="#26424a" filter="url(#shadow)"/>
-  <rect x="28" y="28" width="1344" height="764" rx="20" fill="url(#grid)"/>
-  <circle cx="60" cy="59" r="7" fill="#f06d70"/><circle cx="84" cy="59" r="7" fill="#f0b95a"/><circle cx="108" cy="59" r="7" fill="#5adf9b"/>
-  <text x="700" y="110" text-anchor="middle" class="mono ink" font-size="39" font-weight="800" letter-spacing="6">EYES<tspan fill="#5adcc8">1</tspan>TE</text>
-  <text x="700" y="142" text-anchor="middle" class="mono muted label">PRIVATE VISUAL INSPECTION  /  ON-DEVICE PROVENANCE</text>
-  <rect x="70" y="169" width="1260" height="2" fill="url(#glow)" opacity=".75"/>
-
-  <g transform="translate(70 205)">
-    <rect width="388" height="126" rx="10" fill="#0b171c" stroke="#31505a"/>
-    <path d="M0 42H388" stroke="#203a42"/><text x="22" y="28" class="mono teal label">LEDGER</text>
-    <text x="22" y="82" class="mono ink" font-size="25" font-weight="700">12 recent events</text><text x="22" y="108" class="mono muted small">schema v1 · append-only</text>
-  </g>
-  <g transform="translate(506 205)">
-    <rect width="388" height="126" rx="10" fill="#0b171c" stroke="#31505a"/>
-    <path d="M0 42H388" stroke="#203a42"/><text x="22" y="28" class="mono amber label">CAPTURES</text>
-    <text x="22" y="82" class="mono ink" font-size="25" font-weight="700">4 in view</text><text x="22" y="108" class="mono muted small">explicit action only</text>
-  </g>
-  <g transform="translate(942 205)">
-    <rect width="388" height="126" rx="10" fill="#0b171c" stroke="#31505a"/>
-    <path d="M0 42H388" stroke="#203a42"/><text x="22" y="28" class="mono ink label">VAULT</text>
-    <text x="22" y="78" class="mono ink body">Application Support</text><text x="22" y="106" class="mono muted small">0700 dirs · 0600 files</text>
-  </g>
-
-  <g transform="translate(70 365)">
-    <rect width="1260" height="292" rx="10" fill="#081216" stroke="#31505a"/>
-    <rect width="1260" height="48" rx="10" fill="#0d1c22"/><path d="M0 48H1260" stroke="#31505a"/>
-    <text x="22" y="30" class="mono teal label">PERCEPTION LEDGER</text>
-    <g class="mono small">
-      <text x="24" y="88" class="muted">20:29:47</text><text x="132" y="88" class="teal" font-weight="700">CAPTURE</text><text x="248" y="88" class="ink">2560×1440</text><text x="408" y="88" class="amber">sha256:c021423650</text><text x="650" y="88" class="ink">display:3</text><text x="1160" y="88" class="teal">ACCEPT</text>
-      <path d="M20 108H1240" stroke="#1b3037"/>
-      <text x="24" y="143" class="muted">20:23:11</text><text x="132" y="143" class="teal" font-weight="700">INSPECT</text><text x="248" y="143" class="ink">1800×1200</text><text x="408" y="143" class="amber">sha256:2f18f7019b</text><text x="650" y="143" class="ink">diagram.webp</text><text x="1160" y="143" class="teal">ACCEPT</text>
-      <path d="M20 163H1240" stroke="#1b3037"/>
-      <text x="24" y="198" class="muted">20:17:02</text><text x="132" y="198" class="teal" font-weight="700">INSPECT</text><text x="248" y="198" class="ink">3024×1964</text><text x="408" y="198" class="amber">sha256:ad8342934e</text><text x="650" y="198" class="ink">reference.jpg · OCR 47 lines</text><text x="1160" y="198" class="teal">ACCEPT</text>
-      <path d="M20 218H1240" stroke="#1b3037"/>
-      <text x="24" y="253" class="muted">20:12:39</text><text x="132" y="253" class="teal" font-weight="700">CAPTURE</text><text x="248" y="253" class="ink">1080×2560</text><text x="408" y="253" class="amber">sha256:90f7c33681</text><text x="650" y="253" class="ink">display:2</text><text x="1160" y="253" class="teal">ACCEPT</text>
-    </g>
-  </g>
-
-  <g transform="translate(70 690)">
-    <text x="0" y="0" class="mono ink body">Ready — look first, touch second.</text>
-    <rect x="0" y="25" width="38" height="30" rx="5" fill="#163239" stroke="#5adcc8"/><text x="19" y="46" text-anchor="middle" class="mono teal small" font-weight="700">c</text><text x="51" y="46" class="mono muted small">capture</text>
-    <rect x="145" y="25" width="38" height="30" rx="5" fill="#163239" stroke="#5adcc8"/><text x="164" y="46" text-anchor="middle" class="mono teal small" font-weight="700">r</text><text x="196" y="46" class="mono muted small">refresh</text>
-    <rect x="290" y="25" width="38" height="30" rx="5" fill="#163239" stroke="#5adcc8"/><text x="309" y="46" text-anchor="middle" class="mono teal small" font-weight="700">q</text><text x="341" y="46" class="mono muted small">quit</text>
-    <text x="1260" y="46" text-anchor="end" class="mono muted small">CANONICAL UI REFERENCE · v1.0</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+<title id="title">eyes1te canonical terminal dashboard</title>
+<desc id="desc">The Ouros identity: black ground, oxblood panels, bone ink, and one red accent. A half-block wordmark, a status strip, three metric tiles, and the perception ledger.</desc>
+<rect x="0" y="0" width="1400" height="900" fill="#000000"/>
+<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#D94340" stroke-opacity=".05"/></pattern></defs>
+<rect x="28" y="28" width="1344" height="844" fill="url(#grid)"/>
+<rect x="28" y="28" width="1344" height="844" fill="none" stroke="#36080D" stroke-width="1" rx="20"/>
+<defs><linearGradient id="mark" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#D94340"/><stop offset="1" stop-color="#FF7257"/></linearGradient></defs>
+<rect x="433" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="446" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="459" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="472" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="485" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="511" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="563" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="589" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="602" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="615" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="628" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="641" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="680" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="693" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="706" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="719" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="771" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="823" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="836" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="849" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="862" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="875" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="901" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="914" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="927" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="940" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="953" y="86.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="433" y="98.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="511" y="98.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="563" y="98.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="589" y="98.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="667" y="98.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="758" y="98.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="771" y="98.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="849" y="98.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="901" y="98.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="433" y="110.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="511" y="110.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="563" y="110.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="589" y="110.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="667" y="110.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="771" y="110.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="849" y="110.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="901" y="110.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="433" y="122.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="524" y="122.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="537" y="122.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="550" y="122.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="589" y="122.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="680" y="122.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="693" y="122.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="706" y="122.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="771" y="122.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="849" y="122.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="901" y="122.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="433" y="134.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="446" y="134.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="459" y="134.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="472" y="134.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="524" y="134.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="537" y="134.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="550" y="134.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="589" y="134.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="602" y="134.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="615" y="134.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="628" y="134.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="719" y="134.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="771" y="134.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="849" y="134.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="901" y="134.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="914" y="134.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="927" y="134.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="940" y="134.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="433" y="146.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="537" y="146.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="589" y="146.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="719" y="146.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="771" y="146.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="849" y="146.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="901" y="146.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="433" y="158.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="537" y="158.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="589" y="158.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="667" y="158.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="719" y="158.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="771" y="158.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="849" y="158.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="901" y="158.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="433" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="446" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="459" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="472" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="485" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="537" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="589" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="602" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="615" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="628" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="641" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="667" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="680" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="693" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="706" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="758" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="771" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="784" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="849" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="901" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="914" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="927" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="940" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<rect x="953" y="170.0" width="13" height="12.0" fill="url(#mark)"/>
+<text x="700" y="262" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" letter-spacing="3.4" text-anchor="middle" fill="#978E8F" opacity="1">PRIVATE VISUAL INSPECTION  ·  ON-DEVICE PROVENANCE</text>
+<rect x="570" y="288" width="260" height="2" fill="#D94340"/>
+<rect x="64" y="316" width="1272" height="34" fill="#10070A" rx="6"/>
+<circle cx="92" cy="333" r="6" fill="#B5CFC5"/>
+<text x="108" y="338" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" letter-spacing="2" text-anchor="start" fill="#B5CFC5" opacity="1">READY</text>
+<rect x="168" y="320" width="74" height="26" fill="#1B0A10" rx="4"/>
+<text x="205" y="337" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" letter-spacing="1.6" text-anchor="middle" fill="#EEEDE7" opacity="1">KITTY</text>
+<text x="1336" y="338" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="400" letter-spacing="1" text-anchor="end" fill="#978E8F" opacity="1">4 observations     20:29:47</text>
+<rect x="64" y="368" width="400" height="116" fill="#10070A" rx="10" stroke="#36080D"/>
+<text x="84" y="396" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" letter-spacing="2.6" text-anchor="start" fill="#D94340" opacity="1">LEDGER</text>
+<text x="84" y="438" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="22" font-weight="700" letter-spacing="0.4" text-anchor="start" fill="#FFF7DF" opacity="1">4 observations</text>
+<text x="84" y="464" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="400" letter-spacing="0.6" text-anchor="start" fill="#978E8F" opacity="1">most recent first</text>
+<rect x="488" y="368" width="400" height="116" fill="#10070A" rx="10" stroke="#36080D"/>
+<text x="508" y="396" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" letter-spacing="2.6" text-anchor="start" fill="#FF7257" opacity="1">CAPTURES</text>
+<text x="508" y="438" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="22" font-weight="700" letter-spacing="0.4" text-anchor="start" fill="#FFF7DF" opacity="1">2 in view</text>
+<text x="508" y="464" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="400" letter-spacing="0.6" text-anchor="start" fill="#978E8F" opacity="1">captured on demand</text>
+<rect x="912" y="368" width="400" height="116" fill="#10070A" rx="10" stroke="#36080D"/>
+<text x="932" y="396" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" letter-spacing="2.6" text-anchor="start" fill="#BBC1CE" opacity="1">VAULT</text>
+<text x="932" y="438" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="22" font-weight="700" letter-spacing="0.4" text-anchor="start" fill="#FFF7DF" opacity="1">On this Mac</text>
+<text x="932" y="464" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="400" letter-spacing="0.6" text-anchor="start" fill="#978E8F" opacity="1">private · sealed</text>
+<rect x="64" y="504" width="1272" height="262" fill="#080305" rx="10" stroke="#36080D"/>
+<rect x="64" y="504" width="1272" height="44" fill="#10070A" rx="10"/>
+<rect x="64" y="538" width="1272" height="10" fill="#10070A"/>
+<rect x="64" y="548" width="1272" height="1" fill="#36080D"/>
+<text x="86" y="532" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" letter-spacing="2.6" text-anchor="start" fill="#D94340" opacity="1">PERCEPTION LEDGER</text>
+<text x="1314" y="532" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="400" letter-spacing="0.6" text-anchor="end" fill="#978E8F" opacity="1">newest first</text>
+<text x="96" y="580" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700" letter-spacing="1.8" text-anchor="start" fill="#D94340" opacity="1">TIME</text>
+<text x="170" y="580" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700" letter-spacing="1.8" text-anchor="start" fill="#D94340" opacity="1">KIND</text>
+<text x="268" y="580" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700" letter-spacing="1.8" text-anchor="start" fill="#D94340" opacity="1">SIZE</text>
+<text x="392" y="580" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700" letter-spacing="1.8" text-anchor="start" fill="#D94340" opacity="1">IDENTITY</text>
+<text x="556" y="580" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700" letter-spacing="1.8" text-anchor="start" fill="#D94340" opacity="1">SUBJECT</text>
+<text x="1160" y="580" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700" letter-spacing="1.8" text-anchor="start" fill="#D94340" opacity="1">STATE</text>
+<rect x="76" y="594" width="1248" height="30" fill="#45131C" rx="4"/>
+<text x="80" y="612" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start" fill="#D94340" opacity="1">▸</text>
+<text x="96" y="612" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="400" letter-spacing="0.6" text-anchor="start" fill="#978E8F" opacity="1">20:29</text>
+<text x="170" y="612" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" letter-spacing="0.6" text-anchor="start" fill="#D94340" opacity="1">CAPTURE</text>
+<text x="268" y="612" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="400" letter-spacing="0.6" text-anchor="start" fill="#EEEDE7" opacity="1">2560×1440</text>
+<text x="392" y="612" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="400" letter-spacing="0.6" text-anchor="start" fill="#FF7257" opacity="1">c021423650</text>
+<text x="556" y="612" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="400" letter-spacing="0.4" text-anchor="start" fill="#EEEDE7" opacity="1">Display 3 · 47 lines of text · Kept</text>
+<circle cx="1172" cy="607" r="5" fill="#B5CFC5"/>
+<text x="1186" y="612" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" letter-spacing="0.6" text-anchor="start" fill="#B5CFC5" opacity="1">ACCEPT</text>
+<rect x="96" y="636" width="1208" height="30" fill="#0b0508" rx="4"/>
+<text x="96" y="654" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="400" letter-spacing="0.6" text-anchor="start" fill="#978E8F" opacity="1">20:23</text>
+<text x="170" y="654" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" letter-spacing="0.6" text-anchor="start" fill="#D94340" opacity="1">INSPECT</text>
+<text x="268" y="654" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="400" letter-spacing="0.6" text-anchor="start" fill="#EEEDE7" opacity="1">1800×1200</text>
+<text x="392" y="654" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="400" letter-spacing="0.6" text-anchor="start" fill="#FF7257" opacity="1">2f18f7019b</text>
+<text x="556" y="654" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="400" letter-spacing="0.4" text-anchor="start" fill="#EEEDE7" opacity="1">diagram.webp · Kept</text>
+<circle cx="1172" cy="649" r="5" fill="#B5CFC5"/>
+<text x="1186" y="654" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" letter-spacing="0.6" text-anchor="start" fill="#B5CFC5" opacity="1">ACCEPT</text>
+<rect x="96" y="678" width="1208" height="30" fill="#0b0508" rx="4"/>
+<text x="96" y="696" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="400" letter-spacing="0.6" text-anchor="start" fill="#978E8F" opacity="1">20:17</text>
+<text x="170" y="696" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" letter-spacing="0.6" text-anchor="start" fill="#D94340" opacity="1">INSPECT</text>
+<text x="268" y="696" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="400" letter-spacing="0.6" text-anchor="start" fill="#EEEDE7" opacity="1">3024×1964</text>
+<text x="392" y="696" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="400" letter-spacing="0.6" text-anchor="start" fill="#FF7257" opacity="1">ad8342934e</text>
+<text x="556" y="696" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="400" letter-spacing="0.4" text-anchor="start" fill="#EEEDE7" opacity="1">reference.jpg · Kept</text>
+<circle cx="1172" cy="691" r="5" fill="#B5CFC5"/>
+<text x="1186" y="696" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" letter-spacing="0.6" text-anchor="start" fill="#B5CFC5" opacity="1">ACCEPT</text>
+<rect x="96" y="720" width="1208" height="30" fill="#0b0508" rx="4"/>
+<text x="96" y="738" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="400" letter-spacing="0.6" text-anchor="start" fill="#978E8F" opacity="1">20:12</text>
+<text x="170" y="738" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" letter-spacing="0.6" text-anchor="start" fill="#D94340" opacity="1">CAPTURE</text>
+<text x="268" y="738" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="400" letter-spacing="0.6" text-anchor="start" fill="#EEEDE7" opacity="1">1080×2560</text>
+<text x="392" y="738" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="400" letter-spacing="0.6" text-anchor="start" fill="#FF7257" opacity="1">90f7c33681</text>
+<text x="556" y="738" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="400" letter-spacing="0.4" text-anchor="start" fill="#EEEDE7" opacity="1">Display 2 · 47 lines of text · Kept</text>
+<circle cx="1172" cy="733" r="5" fill="#B5CFC5"/>
+<text x="1186" y="738" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" letter-spacing="0.6" text-anchor="start" fill="#B5CFC5" opacity="1">ACCEPT</text>
+<rect x="64" y="790" width="1272" height="1" fill="#36080D"/>
+<text x="64" y="826" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" font-weight="400" letter-spacing="0.4" text-anchor="start" fill="#EEEDE7" opacity="1">Ready — look first, touch second.</text>
+<rect x="64" y="844" width="30" height="26" fill="#1B0A10" rx="5" stroke="#681020"/>
+<text x="79" y="862" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" letter-spacing="0" text-anchor="middle" fill="#D94340" opacity="1">c</text>
+<text x="104" y="862" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="400" letter-spacing="0.6" text-anchor="start" fill="#978E8F" opacity="1">capture</text>
+<rect x="194" y="844" width="30" height="26" fill="#1B0A10" rx="5" stroke="#681020"/>
+<text x="209" y="862" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" letter-spacing="0" text-anchor="middle" fill="#D94340" opacity="1">r</text>
+<text x="234" y="862" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="400" letter-spacing="0.6" text-anchor="start" fill="#978E8F" opacity="1">refresh</text>
+<rect x="324" y="844" width="30" height="26" fill="#1B0A10" rx="5" stroke="#681020"/>
+<text x="339" y="862" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" letter-spacing="0" text-anchor="middle" fill="#D94340" opacity="1">↑↓</text>
+<text x="364" y="862" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="400" letter-spacing="0.6" text-anchor="start" fill="#978E8F" opacity="1">select</text>
+<rect x="446" y="844" width="30" height="26" fill="#1B0A10" rx="5" stroke="#681020"/>
+<text x="461" y="862" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" letter-spacing="0" text-anchor="middle" fill="#D94340" opacity="1">⏎</text>
+<text x="486" y="862" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="400" letter-spacing="0.6" text-anchor="start" fill="#978E8F" opacity="1">open</text>
+<rect x="552" y="844" width="30" height="26" fill="#1B0A10" rx="5" stroke="#681020"/>
+<text x="567" y="862" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" letter-spacing="0" text-anchor="middle" fill="#D94340" opacity="1">?</text>
+<text x="592" y="862" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="400" letter-spacing="0.6" text-anchor="start" fill="#978E8F" opacity="1">keys</text>
+<rect x="658" y="844" width="30" height="26" fill="#1B0A10" rx="5" stroke="#681020"/>
+<text x="673" y="862" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" letter-spacing="0" text-anchor="middle" fill="#D94340" opacity="1">q</text>
+<text x="698" y="862" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="400" letter-spacing="0.6" text-anchor="start" fill="#978E8F" opacity="1">quit</text>
+<text x="1336" y="862" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="400" letter-spacing="1.4" text-anchor="end" fill="#5C5455" opacity="1">CANONICAL UI REFERENCE · v1.1</text>
 </svg>
