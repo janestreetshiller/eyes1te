@@ -1,14 +1,16 @@
 # eyes1te
 
-Rust terminal dashboard and capture tool used to prove app behavior with screenshots.
+Rust terminal dashboard and screen-capture tool (toolchain pinned to 1.98.1). Agents use it to prove app behavior with captures.
 
-- Builds on: metal-mini.
-- One checkout of this repository per machine. Work on a branch in it; never create git worktrees, extra clones, backups, stashes or artifact/evidence folders.
-- Land finished work on `main` and push. Delete build output and temporary files when done.
-- Durable decisions go in the brain on omarchy (`rx brain note`), not in this repository.
+## Layout
+- `src/` — app; `src/perception.rs` — capture analysis
+- `scripts/build-release.sh` — release build; `build/SHA256SUMS` — release checksums
+- `deny.toml` — dependency policy
 
-## Commands
-
-- `cargo build`
-- `cargo test`
-- `cargo clippy --all-targets -- -D warnings`
+## Checks (CI: `.github/workflows/ci.yml`)
+```sh
+cargo fmt --all -- --check
+cargo clippy --locked --all-targets --all-features -- -D warnings
+cargo test --locked --all-targets
+./scripts/build-release.sh && (cd build && shasum -a 256 -c SHA256SUMS)
+```
