@@ -19,7 +19,7 @@ crossterm = "0.29"
 dirs = "6"
 hex = "0.4"
 image = { version = "0.25", default-features = false, features = ["avif", "bmp", "gif", "jpeg", "png", "tiff", "webp"] }
-infer = "0.19"
+infer = "0.22"
 # libc is already in the dependency tree through crossterm, apple-metal, and
 # dirs-sys. It is named directly so the graphics layer can poll the terminal
 # with a deadline instead of blocking on a reply that may never come.
