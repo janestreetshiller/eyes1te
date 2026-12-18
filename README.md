@@ -10,9 +10,18 @@
 
 ## System Abstract
 
-eyes1te is a privacy-first inspection and provenance layer for macOS visual state. It captures or accepts an image, validates the actual payload, produces a metadata-free canonical representation, records SHA-256 provenance, and optionally performs on-device optical character recognition through Apple Vision. It is the canonical standalone implementation and requires no unfinished `s0cial call`, db3, or shared-policy projects.
+eyes1te is a privacy-first inspection and provenance layer for macOS visual state. It captures or accepts an image, validates the actual payload, produces a metadata-free canonical representation, records SHA-256 provenance, and optionally performs on-device optical character recognition through Apple Vision. It is the canonical standalone implementation and requires no unfinished call, db3, or shared-policy projects.
 
-The terminal surface uses the Ouros identity: black ground, oxblood panels, bone ink, one red accent reserved for signal. Canonical source: `janestreetshiller/eyes1te` (private). Working copy: `/Users/main/Code/tools/eyes1te`.
+The terminal surface uses a neutral identity: black ground, oxblood panels, bone ink, one red accent reserved for signal. Canonical source: `https://github.com/janestreetshiller/eyes1te`.
+
+## Build and Verification Protocol
+
+The reproducible release bundle is written to `build/`: the stripped native Mach-O binary, `SHA256SUMS`, and `BUILD-INFO.txt` (source, toolchain, target, and linkage evidence).
+
+```bash
+cargo build --release
+# Note: Full testing/verification requires macOS environment with Xcode 26+ SDK.
+```
 
 ## Architecture and System Design
 

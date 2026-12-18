@@ -338,7 +338,7 @@ mod tests {
     fn an_inspected_file_is_named_but_never_sited() {
         let card = card(&event(
             EventKind::Inspect,
-            "/Users/someone/Desktop/private/diagram.webp",
+            "/path/to/diagram.webp",
         ));
         assert_eq!(card.subject, "diagram.webp");
         assert!(!card.subject.contains("Desktop"));
@@ -459,7 +459,7 @@ mod tests {
 
     #[test]
     fn a_failure_never_repeats_the_raw_message() {
-        let raw = "/Users/someone/secret/path: permission denied (os error 13)";
+        let raw = "/path/to/secret/file: permission denied (os error 13)";
         let failure = failure(raw);
         let rendered = format!("{failure:?}");
         assert!(!rendered.contains("secret"));

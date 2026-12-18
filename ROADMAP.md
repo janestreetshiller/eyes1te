@@ -16,7 +16,7 @@
 
 These items were present in the imported plan but are blocked on external contracts, not missing core behavior:
 
-- [ ] Register the released binary with `s0cial call` and hotkey `e` after the launcher exists on the target Mac and publishes a versioned registration format.
+- [ ] Register the released binary with a neutral call and hotkey `e` after the launcher exists on the target Mac and publishes a versioned registration format.
 - [ ] Export schema-v1 event summaries to the shared policy/provenance layer after its event contract is stable.
 - [ ] Add an opt-in db3 sink after retention, redaction, and migration behavior are defined.
 
@@ -35,11 +35,11 @@ The terminal interface remains the canonical product surface. The overlay was ad
 
 The overlay also shows the recognized text itself, held in memory for the life of the overlay and never written to the ledger. The capture is drawn through Kitty's graphics protocol, Sixel, or the iTerm2 inline image protocol, whichever the terminal actually supports, and through the half-block cell raster everywhere else.
 
-## Completed — the Ouros surface
+## Completed — the terminal surface
 
-The dashboard was rebuilt on the Ouros identity rather than left as a generic dark panel.
+The dashboard was rebuilt as a themed surface rather than left as a generic dark panel.
 
-- [x] The palette is the official Ouros theme kit, so eyes1te reads as part of the same family as the Ouros terminal, bar, and website. The accent is reserved for signal.
+- [x] The palette is the project theme kit. The accent is reserved for signal.
 - [x] The wordmark is drawn in half blocks from a visible pixel bitmap, so it survives every terminal and can be reviewed in source.
 - [x] The ledger is selectable. `↑`/`↓` and `j`/`k` move through it, and `Enter` opens a retained observation without capturing a new one.
 - [x] The surface shows outcomes and never mechanism. A dedicated projection layer builds every visible value, so a path, an identifier, a complete digest, or a raw error chain has nowhere to reach the screen.

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
 <title id="title">eyes1te canonical terminal dashboard</title>
-<desc id="desc">The Ouros identity: black ground, oxblood panels, bone ink, and one red accent. A half-block wordmark, a status strip, three metric tiles, and the perception ledger.</desc>
+<desc id="desc">The visual identity: black ground, oxblood panels, bone ink, and one red accent. A half-block wordmark, a status strip, three metric tiles, and the perception ledger.</desc>
 <rect x="0" y="0" width="1400" height="900" fill="#000000"/>
 <defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#D94340" stroke-opacity=".05"/></pattern></defs>
 <rect x="28" y="28" width="1344" height="844" fill="url(#grid)"/>

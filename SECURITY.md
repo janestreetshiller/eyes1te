@@ -34,4 +34,4 @@ Screen capture relies on macOS Screen & System Audio Recording privacy controls.
 
 ## Reporting
 
-Because this is a private repository, report vulnerabilities through a private GitHub security advisory or directly to the repository owner. Do not place private captured content in an issue.
+Report vulnerabilities through a private GitHub security advisory. Do not place private captured content in an issue.

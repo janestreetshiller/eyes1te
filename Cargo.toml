@@ -3,10 +3,9 @@ name = "eyes1te"
 version = "1.0.0"
 edition = "2024"
 rust-version = "1.98"
-authors = ["s0cial Capital"]
+authors = ["eyes1te contributors"]
 description = "A privacy-first inspection and provenance layer for macOS visual state."
-license = "UNLICENSED"
-publish = false
+license = "MIT OR Apache-2.0"
 repository = "https://github.com/janestreetshiller/eyes1te"
 keywords = ["macos", "screen-capture", "ocr", "provenance", "inspection"]
 categories = ["command-line-utilities", "multimedia::images"]
@@ -18,7 +17,7 @@ clap = { version = "4.5", features = ["derive"] }
 crossterm = "0.29"
 dirs = "6"
 hex = "0.4"
-image = { version = "0.25", default-features = false, features = ["avif", "bmp", "gif", "jpeg", "png", "tiff", "webp"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
 infer = "0.22"
 # libc is already in the dependency tree through crossterm, apple-metal, and
 # dirs-sys. It is named directly so the graphics layer can poll the terminal

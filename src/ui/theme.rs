@@ -1,8 +1,8 @@
-//! The Ouros visual identity, expressed as terminal colors.
+//! The visual identity, expressed as terminal colors.
 //!
-//! The palette is the official Ouros theme kit (`palette/ouros.json`, shipped
-//! with the Omarchy theme kit): black ground, oxblood surfaces, bone ink, and
-//! the dragon red as the single accent. It is the same identity the Ouros
+//! The palette is the project theme kit (`design/tokens/tokens.json`):
+//! black ground, oxblood surfaces, bone ink, and
+//! the dragon red as the single accent. It is the same identity the project
 //! terminal, bar, and website share, so eyes1te reads as part of the family
 //! instead of borrowing a generic dark-blue dashboard look.
 //!

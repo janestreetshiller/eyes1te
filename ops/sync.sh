@@ -2,29 +2,28 @@
 # Sync a project to its GitHub remote.
 #
 # The canonical sync path is:
-#   local working copy  --push-->  GitHub (private)
+#   local working copy  --push-->  GitHub
 #
-# The optional bare mirror on the Omarchy host (intel-mac, reached over
-# Tailscale SSH) is refreshed only when explicitly requested. That host
-# needs interactive authentication, so a push to GitHub must not depend on
-# it and a mirror failure must not undo a successful push.
+# The optional bare mirror on a secondary host over SSH is refreshed only
+# when explicitly requested. A mirror failure must not undo a successful
+# push to GitHub.
 #
 # Usage:
 #   ops/sync.sh                 push current branch to origin (main)
-#   ops/sync.sh --mirror        push to origin, then refresh the Omarchy mirror
-#   ops/sync.sh mirror          only refresh the Omarchy bare mirror
+#   ops/sync.sh --mirror        push to origin, then refresh the SSH mirror
+#   ops/sync.sh mirror          only refresh the SSH bare mirror
 #   ops/sync.sh dry-run         show what would be pushed without doing it
 #
 # Requirements:
-#   - Project has a GitHub remote named `origin` (private, janestreetshiller/<project>)
-#   - `mirror` modes also need ssh access to intel-mac
+#   - Project has a GitHub remote named `origin`
+#   - `mirror` modes also need ssh access to the mirror host
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 PROJECT="$(basename "$ROOT")"
-INTEL_DIR="mirrors"
+MIRROR_DIR="mirrors"
 MODE="${1:-push}"
 WITH_MIRROR=0
 if [[ "$MODE" == "--mirror" ]]; then
@@ -44,9 +43,9 @@ REPO_NAME="$(echo "$REMOTE_URL" | sed -E 's#(https://github.com/|git@github.com:
 BRANCH="$(git rev-parse --abbrev-ref HEAD)"
 
 refresh_mirror() {
-  echo "[$PROJECT] refreshing Omarchy mirror on intel-mac..."
-  if ! ssh intel-mac "cd ~/$INTEL_DIR/$REPO_NAME.git && git remote update --prune"; then
-    echo "[$PROJECT] error: mirror refresh failed on intel-mac" >&2
+  echo "[$PROJECT] refreshing mirror host..."
+  if ! ssh "${SYNC_MIRROR_HOST:?Set SYNC_MIRROR_HOST, e.g. user@host}" "cd ~/$MIRROR_DIR/$REPO_NAME.git && git remote update --prune"; then
+    echo "[$PROJECT] error: mirror refresh failed" >&2
     return 1
   fi
 }

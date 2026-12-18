@@ -8,8 +8,6 @@
 
 **Event schema:** v1
 
-**Canonical working copy:** `/Users/main/Code/tools/eyes1te`
-
 ## Verified on the target Mac
 
 - Rust format, check, unit tests, and Clippy with warnings denied.
@@ -28,7 +26,7 @@ Runtime smoke-test artifacts were isolated under `/tmp` and deleted after verifi
 
 ## Canonical surfaces
 
-- Native CLI and interactive Ratatui dashboard, rebuilt on the Ouros identity with a half-block wordmark, metric tiles, a selectable ledger, and a keycap footer.
+- Native CLI and interactive Ratatui dashboard, rebuilt with a half-block wordmark, metric tiles, a selectable ledger, and a keycap footer.
 - Capture overlay with the sanitized image, the recognized text, and the provenance identity, drawn through Kitty, Sixel, or iTerm2 graphics, and through a deterministic half-block raster everywhere else.
 - A surface that shows outcomes and never mechanism: no paths, no identifiers, no complete digests, no framework names, no raw error chains.
 - Stable JSON for inspect, capture, history, verify, and doctor workflows.
@@ -45,4 +43,4 @@ Runtime smoke-test artifacts were isolated under `/tmp` and deleted after verifi
 
 ## External integrations
 
-`s0cial call`, db3, and a shared policy/provenance layer remain intentionally unimplemented because no stable local contracts were present at baseline. The standalone v1 JSON/event interfaces are the approved adapter boundary when those systems are ready.
+External integrations (shared policy/provenance, db3) remain intentionally unimplemented because no stable local contracts exist. The standalone v1 JSON/event interfaces are the approved adapter boundary.

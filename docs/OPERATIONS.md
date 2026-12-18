@@ -16,14 +16,7 @@ git config core.hooksPath .githooks
 
 ## Continuous integration
 
-The workflow runs on a self-hosted runner on the development Mac. The GitHub-hosted macOS arm64 pool is frequently saturated, which leaves jobs queued instead of running, and the gates need a real Mac for ScreenCaptureKit, Apple Vision, and the native release build.
-
-The runner is registered as `metal-mini-eyes1te` with the labels `self-hosted`, `macOS`, `ARM64`, and `eyes1te`. It runs as the launchd agent `com.github.actions.runner.eyes1te`, so it comes back after a restart.
-
-```bash
-launchctl list | grep actions.runner
-gh api repos/janestreetshiller/eyes1te/actions/runners --jq '.runners[].status'
-```
+The workflow needs a real Mac for ScreenCaptureKit, Apple Vision, and the native release build, because the GitHub-hosted macOS arm64 pool is frequently saturated. Register a self-hosted runner with the labels `self-hosted`, `macOS`, `ARM64`, and `eyes1te`, or run the same gates locally with `ops/ci.sh`.
 
 ## First run
 
@@ -42,7 +35,7 @@ Apple requires restart after first permission grant. eyes1te does not attempt to
 ./build/eyes1te doctor                 # lists display indexes
 ./build/eyes1te capture --display 0
 ./build/eyes1te capture --display 1 --ocr
-./build/eyes1te windows --app "Ouros X"
+./build/eyes1te windows --app "eyes1te"
 ./build/eyes1te capture --window 12345 --ocr
 ```
 

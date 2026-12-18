@@ -15,8 +15,8 @@ Baseline preserved in Git commit `818bf0b` (`chore: preserve imported skeleton b
 | Build | `cargo check --locked` failed with `E0601`: no `main` function |
 | Documentation | README, STATUS, ROADMAP, and SECURITY described intended behavior |
 | Dependencies | Capture, image, hashing, validation, TUI, and Vision crates were declared but unused |
-| Launcher | Documentation claimed `s0cial call` registration; no `s0cial` executable was present on this Mac |
-| GitHub | No remote; authenticated `janestreetshiller` account was available |
+| Launcher | Documentation claimed launcher registration; no launcher executable was present on this Mac |
+| GitHub | No remote was configured at baseline |
 
 ## Recovered intent
 
@@ -29,7 +29,7 @@ The imported documents consistently identified these planned capabilities:
 5. A safe ignored local artifact directory.
 6. Tests around provenance and validation.
 7. Apple Vision OCR without moving the Rust core into Xcode.
-8. Future integration with `s0cial call`, shared policy/provenance, and db3.
+8. Future integration with shared policy/provenance and db3 (no stable interfaces yet).
 
 ## Decisions made during canonicalization
 

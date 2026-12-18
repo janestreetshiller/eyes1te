@@ -239,7 +239,7 @@ fn main() {
     if let Some(path) = std::env::args().nth(1) {
         let svg = to_svg(
             terminal.backend().buffer(),
-            "eyes1te capture overlay on the Ouros surface",
+            "eyes1te capture overlay",
         );
         std::fs::write(&path, svg).expect("the drawing is written");
         eprintln!("wrote {path}");

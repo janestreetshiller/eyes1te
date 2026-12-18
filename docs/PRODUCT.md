@@ -26,7 +26,7 @@ A user can:
 - Background surveillance or automatic periodic capture.
 - Uploading pixels or OCR text to any service.
 - Editing source files.
-- Pretending external `s0cial call`, db3, or policy contracts exist before those projects publish stable interfaces.
+- Pretending external db3 or policy contracts exist before those projects publish stable interfaces.
 - A notarized GUI application bundle. v1 is a native terminal application and CLI binary.
 
 ## Acceptance criteria

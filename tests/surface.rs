@@ -20,7 +20,7 @@ use ratatui::buffer::Buffer;
 use uuid::Uuid;
 
 /// A path that must never appear on the screen.
-const SECRET_PATH: &str = "/Users/someone/Documents/Private Ledger/tax-return.png";
+const SECRET_PATH: &str = "/path/to/private/document.png";
 
 /// The identifier that must never appear on the screen.
 const SECRET_ID: &str = "9f2c17b4-88aa-4c11-9e02-1a2b3c4d5e6f";
